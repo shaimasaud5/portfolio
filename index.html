@@ -91,8 +91,29 @@ html[dir="rtl"] .nav-link::after{ transform-origin:right; }
 .lang-btn{ width:auto; padding:0 13px; font-family:var(--mono); font-size:12px; font-weight:700; }
 @media(max-width:760px){ .nav-link{ padding:8px 11px; font-size:12px; } .topnav-inner{ padding:14px 18px; } }
 
+/* HERO */
+.hero{ min-height:100vh; display:flex; align-items:center; padding:120px 0 80px; }
+.hero-grid{ display:grid; grid-template-columns:1.3fr 1fr; gap:50px; align-items:center; }
+@media(max-width:900px){ .hero-grid{ grid-template-columns:1fr; } }
+.hero-text{ padding-inline-start:22px; }
+@media(max-width:900px){ .hero-text{ padding-inline-start:0; } }
 @keyframes riseIn{ to{opacity:1; transform:translateY(0);} }
 
+.hero h1{
+  font-size:clamp(32px,5.2vw,58px); font-weight:800; line-height:1.15; letter-spacing:-1px; margin-bottom:22px;
+  opacity:0; transform:translateY(24px); animation:riseIn .85s .15s ease forwards;
+}
+.hero p.tagline{
+  font-size:clamp(18px,2vw,21px); color:var(--text-dim); max-width:480px; line-height:1.7; margin-bottom:38px;
+  opacity:0; transform:translateY(24px); animation:riseIn .85s .3s ease forwards;
+}
+.grad-text{
+  background:var(--grad); background-size:220% auto; -webkit-background-clip:text; background-clip:text; color:transparent;
+  animation:shine 5s linear infinite; font-weight:800;
+}
+@keyframes shine{ to{background-position:220% center;} }
+
+.hero-actions{ display:flex; gap:12px; flex-wrap:wrap; opacity:0; transform:translateY(24px); animation:riseIn .85s .44s ease forwards; }
 .btn{ display:inline-flex; align-items:center; gap:9px; padding:13px 24px; border-radius:13px; font-weight:600; font-size:14px; cursor:pointer; border:1px solid transparent; transition:.3s; position:relative; overflow:hidden; }
 .btn svg{ width:17px; height:17px; flex-shrink:0; }
 .btn-primary{ background:var(--grad); color:#07080d; }
@@ -105,6 +126,20 @@ html[dir="rtl"] .btn svg{ order:2; }
 html[dir="rtl"] .btn span{ order:1; }
 html[data-lang="ar"] .btn{ padding:14px 26px; font-size:14.5px; }
 
+/* QUICK CARDS */
+.quick-cards-wrap{ max-width:270px; width:100%; margin-inline-start:auto; margin-inline-end:34px; opacity:0; transform:translateY(24px); animation:riseIn .9s .5s ease forwards; }
+@media(max-width:900px){ .quick-cards-wrap{ margin-inline-start:0; margin-inline-end:0; max-width:340px; } }
+.qc-heading{ font-family:var(--mono); font-size:11.5px; font-weight:700; letter-spacing:.5px; text-transform:uppercase; color:var(--text-faint); margin-bottom:12px; }
+.quick-cards{ display:flex; flex-direction:column; gap:14px; }
+.qcard{
+  display:flex; align-items:center; gap:13px; background:var(--card-strong); border:1px solid var(--border);
+  border-radius:16px; padding:15px 17px; backdrop-filter:blur(20px); transition:all .3s ease; box-shadow:var(--card-shadow);
+}
+.qcard:hover{ border-color:var(--border-hover); transform:translateY(-3px); }
+.qicon{ font-size:21px; flex-shrink:0; transition:transform .35s ease; display:inline-block; }
+.qcard:hover .qicon{ transform:scale(1.18) rotate(-6deg); }
+.qtitle{ font-weight:700; font-size:13.5px; margin-bottom:2px; }
+.qsub{ font-size:11px; color:var(--text-dim); font-family:var(--mono); }
 .name-watheeq{
   background:linear-gradient(90deg,#ffd56b,#ff8a65,var(--accent1)); background-size:200% auto;
   -webkit-background-clip:text; background-clip:text; color:transparent; animation:shine 4s linear infinite; font-weight:800;
@@ -240,6 +275,27 @@ html[data-lang="ar"] .btn{text-transform:none;font-size:14.5px;}
 .present-dot{background:var(--accent3);box-shadow:0 0 8px var(--accent3);}
 .grad-text,.name-watheeq,.name-raqeeb{background:none;-webkit-text-fill-color:initial;animation:none;font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.18em;color:var(--accent1);}
 .name-raqeeb{color:var(--accent3);}
+
+/* hero */
+.kicker{display:inline-block;font-size:12.5px;letter-spacing:3px;font-weight:600;padding-bottom:6px;margin-bottom:20px;border-bottom:2px solid var(--accent1);opacity:0;animation:riseIn .8s .05s ease forwards;}
+html[data-lang="ar"] .kicker{font-size:15px;}
+.hero h1{font-family:var(--serif);font-weight:600;line-height:.95;letter-spacing:1px;font-size:clamp(58px,9vw,118px);text-transform:uppercase;margin-bottom:26px;}
+.hero h1 span{display:block;}
+.h1-a{color:var(--accent1);}
+html[data-lang="ar"] .hero h1{line-height:1.3;font-size:clamp(46px,7.5vw,90px);text-transform:none;}
+.qcard{border-radius:18px;}
+.quick-cards-wrap{position:relative;}
+.hero-art{position:absolute;z-index:-1;inset-inline-end:-50px;top:50%;width:400px;height:400px;transform:translateY(-52%);pointer-events:none;}
+.hero-art .blob{position:absolute;inset:0;background:var(--sage-soft);border-radius:58% 42% 55% 45%/48% 56% 44% 52%;animation:blobMorph 14s ease-in-out infinite;}
+@keyframes blobMorph{50%{border-radius:44% 56% 42% 58%/56% 44% 56% 44%;}}
+.spark{position:absolute;color:var(--accent1);font-size:22px;animation:twinkle 3.5s ease-in-out infinite;}
+.s1{top:-4%;inset-inline-start:8%;} .s2{top:24%;inset-inline-end:-3%;font-size:15px;animation-delay:1s;} .s3{bottom:14%;inset-inline-start:-2%;font-size:14px;animation-delay:2s;}
+@keyframes twinkle{50%{opacity:.35;transform:scale(.8);}}
+.leaf{position:absolute;bottom:28px;inset-inline-end:-14px;width:68px;color:var(--accent3);}
+.based{position:absolute;bottom:-34px;inset-inline-end:36px;text-align:center;}
+.based small{display:block;font-size:10px;letter-spacing:2px;color:var(--text-faint);}
+.based b{font-family:var(--serif);font-size:24px;letter-spacing:2px;color:var(--accent1);font-weight:600;}
+@media(max-width:900px){.hero-art{display:none;}}
 
 /* magazine section heads */
 section{padding:96px 0;}
@@ -449,51 +505,16 @@ html[dir="rtl"] .exp-list.in .exp-item{animation-name:expInRtl;}
 @media(prefers-reduced-motion:reduce){.exp-list::after{transform:none;animation:none !important;}.exp-list .exp-item,.exp-list .exp-num{opacity:1;transform:none;animation:none !important;}.tl-spark{display:none;}}
 .course-groups{grid-template-columns:1fr !important;max-width:860px;}
 
-/* ===== HERO: editorial / technical ===== */
-.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding:104px 0 56px;background-color:var(--bg);
-  background-image:linear-gradient(color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--text) 5%,transparent) 1px,transparent 1px);background-size:64px 64px;}
-.hero-grid{width:100%;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);grid-template-areas:"meta meta" "name name" "text agent";column-gap:56px;}
-.hero-meta{grid-area:meta;display:flex;justify-content:space-between;gap:16px;padding-bottom:12px;border-bottom:1px solid var(--text);font-size:12px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);}
-.hero-role{color:var(--accent1);font-weight:700;}
-.hero h1{grid-area:name;font-family:var(--serif);font-weight:700;text-transform:uppercase;font-size:clamp(46px,min(12.4vw,19vh),166px);line-height:.88;letter-spacing:-.01em;padding:28px 0 24px;border-bottom:1px solid var(--border);}
-.hero h1 span{display:block;}
-.hero h1 span:last-of-type{text-align:end;color:var(--accent1);}
-.hero-text{grid-area:text;padding-top:28px;}
-.hero .tagline{font-family:var(--serif);font-size:clamp(23px,2.3vw,31px);line-height:1.35;max-width:28ch;margin-bottom:22px;}
-.hero-focus{list-style:none;display:flex;flex-wrap:wrap;gap:8px 26px;margin-bottom:30px;counter-reset:focus;font-size:13.5px;font-weight:600;color:var(--text-dim);}
-.hero-focus li{counter-increment:focus;}
-.hero-focus li::before{content:counter(focus,decimal-leading-zero);display:inline-block;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:11px;color:var(--accent1);margin-inline-end:8px;}
-.hero-actions{display:flex;gap:10px;flex-wrap:wrap;}
-.hero .btn{border-radius:4px;padding:13px 20px;}
-.hero .btn-outline{border-color:color-mix(in srgb,var(--text) 28%,transparent);box-shadow:none;}
-.hero .btn-outline:hover{border-color:var(--text);}
-.hero-agent{grid-area:agent;align-self:stretch;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding-top:28px;border-inline-start:1px solid var(--border);}
-.hero-agent figcaption{display:flex;align-items:center;gap:10px;font-size:11.5px;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);}
-.hero-agent figcaption::before,.hero-agent figcaption::after{content:"";width:28px;height:1px;background:var(--accent1);}
-.robot{width:auto;height:clamp(180px,30vh,300px);max-width:80%;color:var(--text);animation:robotFloat 4.6s ease-in-out infinite;}
-@keyframes robotFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-8px);}}
-html[data-lang="ar"] .hero h1{line-height:1.25;font-size:clamp(54px,min(12vw,18vh),156px);text-transform:none;}
-html[data-lang="ar"] .hero h1 span{display:inline;}
-html[data-lang="ar"] .hero h1 span:last-of-type{text-align:start;}
-html[data-lang="ar"] .hero-meta,html[data-lang="ar"] .hero-agent figcaption{font-size:14px;}
-html[data-lang="ar"] .hero .tagline{font-size:clamp(20px,2vw,26px);line-height:1.7;}
-html[data-lang="ar"] .hero .btn{font-size:14.5px;}
-@media(max-width:760px){
-  .hero{padding:92px 0 56px;align-items:flex-start;}
-  .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"meta" "name" "agent" "text";}
-  .hero h1{padding:22px 0 18px;}
-  .hero-agent{flex-direction:row;gap:22px;padding:20px 0;border-inline-start:none;border-bottom:1px solid var(--border);}
-  .robot{height:100px;}
-  .hero-text{padding-top:22px;}
-  .hero-actions{display:grid;grid-template-columns:1fr 1fr 1fr;}
-  .hero .btn{justify-content:center;padding:13px 8px;}
-  .hero .btn-primary{grid-column:1/-1;}
-}
+/* ===== HERO: robot ===== */
+.quick-cards-wrap{min-height:400px;}
+.robot{position:absolute;left:50%;top:50%;width:58%;height:auto;margin:-29% 0 0 -29%;color:var(--text);animation:robotFloat 4.6s ease-in-out infinite;filter:drop-shadow(0 16px 16px rgba(120,70,50,.16));}
+@keyframes robotFloat{0%,100%{transform:translateY(0);}50%{transform:translateY(-12px);}}
 .rb-eye{fill:color-mix(in srgb,var(--accent1) 24%,transparent);transform-box:fill-box;transform-origin:center;animation:rbBlink 5.5s infinite;}
 @keyframes rbBlink{0%,92%,100%{transform:scaleY(1);}95%{transform:scaleY(.08);}}
 .rb-screen{fill:color-mix(in srgb,var(--accent3) 22%,transparent);}
 .rb-arm{transform-origin:392px 296px;animation:rbWave 3.8s ease-in-out infinite;}
 @keyframes rbWave{0%,100%{transform:rotate(0deg);}50%{transform:rotate(-7deg);}}
+@media(max-width:900px){.hero-art{display:block;position:relative;inset:auto;transform:none;width:min(320px,80vw);height:320px;margin:10px auto 0;}.quick-cards-wrap{max-width:none;margin:0;min-height:0;}.based{bottom:-26px;inset-inline-end:10px;}}
 @media(prefers-reduced-motion:reduce){.robot,.rb-eye,.rb-arm{animation:none;}}
 
 /* ===== LOGO robot + eyes that follow the scroll ===== */
@@ -572,28 +593,24 @@ html[data-lang="ar"] .bk-title{font-family:'Cairo',sans-serif;font-style:normal;
 
 <section class="hero" id="hero">
   <div class="wrap hero-grid">
-    <div class="hero-meta">
-      <p class="hero-role" data-i="hero.role">AI Engineer</p>
-      <p><span data-i="hero.based">BASED IN</span> <span data-i="hero.city">RIYADH</span></p>
-    </div>
-    <h1><span data-i="hero.n1">Shaima</span> <span data-i="hero.n2">Alrewaished</span></h1>
     <div class="hero-text">
-      <p class="tagline" data-i="hero.tagline">Focused on AI Agents, Generative AI, RAG, and developing practical AI solutions.</p>
-      <ul class="hero-focus">
-        <li data-i="hero.f1">AI Agents</li>
-        <li data-i="hero.f2">Generative AI</li>
-        <li data-i="hero.f3">RAG</li>
-        <li data-i="hero.f4">AI Solutions</li>
-      </ul>
+      <p class="kicker" data-i="hero.kicker">HI, I'M SHAIMA ALREWAISHED</p>
+      <h1><span class="h1-a" data-i="hero.t1">AI</span><span data-i="hero.t2">Engineer</span></h1>
+      <p class="tagline" data-i-html="hero.tagline">I build <span class="grad-text">AI agents</span> and intelligent solutions that solve real-world problems.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#projects"><span data-i="hero.explore">Explore Projects</span></a>
-        <a class="btn btn-outline" href="https://www.linkedin.com/in/shaima-alrewaished-aba206389/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg><span data-i="hero.linkedin">LinkedIn</span></a>
-        <a class="btn btn-outline" href="https://github.com/shaimasaud5" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.57.1.78-.25.78-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.79.56A10.52 10.52 0 0 0 23.5 12c0-6.28-5.23-11.5-11.5-11.5z"/></svg><span data-i="hero.github">GitHub</span></a>
-        <a class="btn btn-outline" id="heroMail" href="mailto:shalrewaished@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i="hero.email">Email</span></a>
+        <a class="btn btn-primary" href="https://www.linkedin.com/in/shaima-alrewaished-aba206389/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29zM5.34 7.43a2.07 2.07 0 1 1 0-4.13 2.07 2.07 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45z"/></svg>
+          <span data-i="hero.linkedin">LinkedIn</span>
+        </a>
+        <a class="btn btn-outline" href="https://github.com/shaimasaud5" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.57.1.78-.25.78-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.79.56A10.52 10.52 0 0 0 23.5 12c0-6.28-5.23-11.5-11.5-11.5z"/></svg>
+          <span data-i="hero.github">GitHub</span>
+        </a>
       </div>
     </div>
-    <figure class="hero-agent" aria-hidden="true">
-      <svg class="robot" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <div class="quick-cards-wrap">
+      <div class="hero-art" aria-hidden="true"><span class="blob"></span>
+        <svg class="robot" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M113 85Q113 15 183 15H329Q399 15 399 85V180Q399 220 359 220H153Q113 220 113 180Z"/>
           <path d="M113 105H80Q55 105 55 130V150Q55 175 80 175H113"/>
           <path d="M399 105H432Q457 105 457 130V150Q457 175 432 175H399"/>
@@ -604,9 +621,10 @@ html[data-lang="ar"] .bk-title{font-family:'Cairo',sans-serif;font-style:normal;
           <rect class="rb-screen" x="162" y="318" width="190" height="132" rx="5"/>
           <path d="M120 296H38V378M10 432V406Q10 378 38 378Q66 378 66 406V432"/>
           <g class="rb-arm"><path d="M392 296H474V378M446 432V406Q446 378 474 378Q502 378 502 406V432"/></g>
-        </svg>
-      <figcaption><span data-i="hero.agent">AI Agent</span></figcaption>
-    </figure>
+        </svg><span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
+        <svg class="leaf" viewBox="0 0 90 170" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M45 168C48 120 46 70 52 8"/><g fill="currentColor" fill-opacity=".25"><ellipse cx="32" cy="130" rx="9" ry="22" transform="rotate(-35 32 130)"/><ellipse cx="62" cy="112" rx="9" ry="22" transform="rotate(35 62 112)"/><ellipse cx="30" cy="88" rx="8" ry="20" transform="rotate(-35 30 88)"/><ellipse cx="64" cy="66" rx="8" ry="20" transform="rotate(35 64 66)"/><ellipse cx="38" cy="42" rx="7" ry="17" transform="rotate(-30 38 42)"/></g></svg>
+        <div class="based"><small data-i="hero.based">BASED IN</small><b data-i="hero.city">RIYADH</b></div></div>
+          </div>
   </div>
 </section>
 
@@ -833,7 +851,7 @@ html[data-lang="ar"] .bk-title{font-family:'Cairo',sans-serif;font-style:normal;
 <script>
 const i18n = {
   en: {
-"hero.role":"AI Engineer","hero.n1":"Shaima","hero.n2":"Alrewaished","hero.tagline":"Focused on AI Agents, Generative AI, RAG, and developing practical AI solutions.","hero.f1":"AI Agents","hero.f2":"Generative AI","hero.f3":"RAG","hero.f4":"AI Solutions","hero.explore":"Explore Projects","hero.email":"Email","hero.agent":"AI Agent","exp2.period":"OCT – NOV 2026","exp2.text":"Developed Yaqidh, Basira, and Tammini: AI agents and assistants for pull request review, lease contract analysis, and parent notifications.","y.badge":"Tuwaiq","y.title":"Yaqidh","y.desc":"Yaqidh is a security agent that automates GitHub Pull Request reviews in two stages: a QA Tester Agent using Playwright, and a Security Tester Agent using Semgrep and Trivy.",
+"exp2.period":"OCT – NOV 2026","exp2.text":"Developed Yaqidh, Basira, and Tammini: AI agents and assistants for pull request review, lease contract analysis, and parent notifications.","y.badge":"Tuwaiq","y.title":"Yaqidh","y.desc":"Yaqidh is a security agent that automates GitHub Pull Request reviews in two stages: a QA Tester Agent using Playwright, and a Security Tester Agent using Semgrep and Trivy.",
     "logo.name":"Shaima Alrewaished","hero.kicker":"HI, I'M SHAIMA ALREWAISHED","hero.t1":"AI","hero.t2":"Engineer","nav.talk":"Let's talk","hero.based":"BASED IN","hero.city":"RIYADH",
     "nav.home":"Home","nav.about":"About","nav.experience":"Experience","nav.projects":"Projects","nav.skills":"Skills","nav.contact":"Contact",
     "hero.title":"Hi, I'm Shaima Alrewaished",
@@ -861,7 +879,7 @@ const i18n = {
     "empty":"More projects coming soon.","internal":"Internal project"
   },
   ar: {
-"hero.role":"مهندسة ذكاء اصطناعي","hero.n1":"شيماء","hero.n2":"الرويشد","hero.tagline":"أركّز على وكلاء الذكاء الاصطناعي، والذكاء الاصطناعي التوليدي، وRAG، وتطوير حلول عملية بالذكاء الاصطناعي.","hero.f1":"وكلاء الذكاء الاصطناعي","hero.f2":"الذكاء الاصطناعي التوليدي","hero.f3":"RAG","hero.f4":"حلول الذكاء الاصطناعي","hero.explore":"استعرض المشاريع","hero.email":"الإيميل","hero.agent":"وكيل ذكي","exp2.period":"أكتوبر – نوفمبر ٢٠٢٦","exp2.text":"طوّرت يقظ وبصيرة وطمّني: وكلاء ومساعدين بالذكاء الاصطناعي لمراجعة طلبات الدمج، وتحليل عقود الإيجار، وإشعار أولياء الأمور.","y.badge":"طويق","y.title":"يقظ","y.desc":"يقظ وكيل أمني يؤتمت مراجعة طلبات الدمج (Pull Requests) في GitHub على مرحلتين: وكيل اختبار جودة باستخدام Playwright، ووكيل اختبار أمني باستخدام Semgrep وTrivy.",
+"exp2.period":"أكتوبر – نوفمبر ٢٠٢٦","exp2.text":"طوّرت يقظ وبصيرة وطمّني: وكلاء ومساعدين بالذكاء الاصطناعي لمراجعة طلبات الدمج، وتحليل عقود الإيجار، وإشعار أولياء الأمور.","y.badge":"طويق","y.title":"يقظ","y.desc":"يقظ وكيل أمني يؤتمت مراجعة طلبات الدمج (Pull Requests) في GitHub على مرحلتين: وكيل اختبار جودة باستخدام Playwright، ووكيل اختبار أمني باستخدام Semgrep وTrivy.",
     "logo.name":"شيماء الرويشد","hero.kicker":"أهلًا، أنا شيماء الرويشد","hero.t1":"مهندسة","hero.t2":"ذكاء اصطناعي","nav.talk":"يلا نتواصل","hero.based":"مقيمة في","hero.city":"الرياض",
     "nav.home":"الرئيسية","nav.about":"نبذة","nav.experience":"الخبرات","nav.projects":"المشاريع","nav.skills":"المهارات","nav.contact":"تواصل",
     "hero.title":"مرحبًا، أنا شيماء الرويشد",
@@ -898,6 +916,10 @@ function applyLang(lang){
   html.setAttribute("data-lang", lang); html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr"); html.setAttribute("lang", lang);
   document.getElementById("langToggle").textContent = lang === "en" ? "AR" : "EN";
   document.querySelectorAll("[data-i]").forEach(el => { const key = el.getAttribute("data-i"); if(i18n[lang][key]) el.textContent = i18n[lang][key]; });
+  const tagline = document.querySelector('[data-i-html="hero.tagline"]');
+  tagline.innerHTML = lang === "ar"
+    ? 'أبني <span class="grad-text">وكلاء ذكاء اصطناعي</span> وحلولًا ذكية تعالج مشكلات من الواقع.'
+    : 'I build <span class="grad-text">AI agents</span> and intelligent solutions that solve real-world problems.';
   localStorage.setItem("portfolio-lang", lang);
 }
 document.getElementById("langToggle").addEventListener("click", () => applyLang(currentLang === "en" ? "ar" : "en"));
@@ -939,9 +961,9 @@ sections.forEach(s => { if(s) navObserver.observe(s); });
 
 
 /* email: mailto + copy fallback */
-["mailBtn","heroMail"].forEach(id=>document.getElementById(id).addEventListener("click",()=>{
+document.getElementById("mailBtn").addEventListener("click",()=>{
   try{ navigator.clipboard.writeText("shalrewaished@gmail.com").then(()=>{ const t=document.getElementById("toast"); t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }).catch(()=>{}); }catch(e){}
-}));
+});
 
 /* Watheeq celebration: gold shimmer on the name + big card-wide confetti */
 (function(){
