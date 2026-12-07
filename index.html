@@ -556,16 +556,13 @@ html[data-lang="ar"] .bk-title{font-family:'Cairo',sans-serif;font-style:normal;
 .hero .kicker{display:block;border:none;padding:0;margin-bottom:14px;letter-spacing:0;}
 .hello{display:block;font-size:14px;font-weight:600;letter-spacing:3px;text-transform:uppercase;color:var(--text-dim);}
 .hero-name{display:block;white-space:nowrap;min-height:1.35em;font-family:var(--serif);font-weight:700;font-size:clamp(28px,8.4vw,60px);line-height:1.35;}
-#typed{background:linear-gradient(90deg,#c4785f,#d9a441 50%,#7f9477);-webkit-background-clip:text;background-clip:text;color:transparent;}
+#typed{color:var(--accent1);}
 .hero-name::after{content:"";display:inline-block;width:3px;height:.8em;margin-inline-start:5px;background:var(--accent1);animation:caret 1s steps(1) infinite;}
 @keyframes caret{50%{opacity:0;}}
 html[data-lang="ar"] .hello{font-size:17px;}
 html[data-lang="ar"] .hero-name{font-size:clamp(34px,9vw,64px);line-height:1.6;min-height:1.6em;}
 @media(prefers-reduced-motion:reduce){.hero-name::after{display:none;}}
 .robot{overflow:visible;}
-.rb-wave{transform-origin:474px 296px;animation:rbHello 4s ease-in-out infinite;}
-@keyframes rbHello{0%,100%{transform:rotate(0deg);}15%{transform:rotate(-160deg);}27%{transform:rotate(-130deg);}39%{transform:rotate(-165deg);}51%{transform:rotate(-130deg);}63%{transform:rotate(-160deg);}80%{transform:rotate(0deg);}}
-@media(prefers-reduced-motion:reduce){.rb-wave{animation:none;}}
 .agent-tags{list-style:none;position:absolute;inset:0;z-index:2;}
 .agent-tags li{position:absolute;white-space:nowrap;padding:8px 15px;border-radius:999px;background:var(--card-strong);border:1px solid var(--border);box-shadow:var(--card-shadow);font-size:13px;font-weight:600;color:var(--text);}
 .agent-tags li:nth-child(1){top:7%;left:-5%;}
@@ -641,7 +638,7 @@ html[data-lang="ar"] .hero-name{font-size:clamp(34px,9vw,64px);line-height:1.6;m
           <rect x="120" y="268" width="272" height="232" rx="38"/>
           <rect class="rb-screen" x="162" y="318" width="190" height="132" rx="5"/>
           <g transform="matrix(-1 0 0 1 512 0)"><path d="M120 296H38V378M10 432V406Q10 378 38 378Q66 378 66 406V432"/>
-          <path d="M392 296H474"/><g class="rb-wave"><path d="M474 296V378M446 432V406Q446 378 474 378Q502 378 502 406V432"/></g></g>
+          <path d="M392 296H474"/><g class="rb-wave"><path d="M474 296V232M446 178V204Q446 232 474 232Q502 232 502 204V178"/><animateTransform attributeName="transform" type="rotate" values="0 474 296;16 474 296;-4 474 296;16 474 296;0 474 296;0 474 296" keyTimes="0;0.12;0.24;0.36;0.48;1" dur="4s" repeatCount="indefinite"/></g></g>
         </svg><span class="spark s1">✦</span><span class="spark s2">✦</span><span class="spark s3">✦</span>
         <svg class="leaf" viewBox="0 0 90 170" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M45 168C48 120 46 70 52 8"/><g fill="currentColor" fill-opacity=".25"><ellipse cx="32" cy="130" rx="9" ry="22" transform="rotate(-35 32 130)"/><ellipse cx="62" cy="112" rx="9" ry="22" transform="rotate(35 62 112)"/><ellipse cx="30" cy="88" rx="8" ry="20" transform="rotate(-35 30 88)"/><ellipse cx="64" cy="66" rx="8" ry="20" transform="rotate(35 64 66)"/><ellipse cx="38" cy="42" rx="7" ry="17" transform="rotate(-30 38 42)"/></g></svg>
         <div class="based"><small data-i="hero.based">BASED IN</small><b data-i="hero.city">RIYADH</b></div></div>
@@ -1047,6 +1044,8 @@ document.getElementById("mailBtn").addEventListener("click",()=>{
   wrap.addEventListener("mouseenter",burst); wrap.addEventListener("click",burst);
   const art=document.getElementById("awardArt"); if(art) art.addEventListener("click",burst);
 })();
+
+if(matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelector("svg.robot").pauseAnimations();
 
 /* robot eyes follow the scroll */
 (function(){
