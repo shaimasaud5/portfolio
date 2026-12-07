@@ -559,6 +559,12 @@ html[data-lang="ar"] .hero .kicker{font-size:clamp(32px,4.2vw,54px);line-height:
 .rb-wave{transform-origin:474px 296px;animation:rbHello 4s ease-in-out infinite;}
 @keyframes rbHello{0%,100%{transform:rotate(0deg);}15%{transform:rotate(-160deg);}27%{transform:rotate(-130deg);}39%{transform:rotate(-165deg);}51%{transform:rotate(-130deg);}63%{transform:rotate(-160deg);}80%{transform:rotate(0deg);}}
 @media(prefers-reduced-motion:reduce){.rb-wave{animation:none;}}
+.agent-tags{list-style:none;position:absolute;inset:0;z-index:2;}
+.agent-tags li{position:absolute;white-space:nowrap;padding:8px 15px;border-radius:999px;background:var(--card-strong);border:1px solid var(--border);box-shadow:var(--card-shadow);font-size:13px;font-weight:600;color:var(--text);}
+.agent-tags li:nth-child(1){top:7%;left:-5%;}
+.agent-tags li:nth-child(2){top:11%;right:-3%;}
+.agent-tags li:nth-child(3){bottom:17%;left:-5%;}
+.agent-tags li:nth-child(4){bottom:1%;left:30%;}
 </style>
 </head>
 <body>
@@ -616,7 +622,8 @@ html[data-lang="ar"] .hero .kicker{font-size:clamp(32px,4.2vw,54px);line-height:
       </div>
     </div>
     <div class="quick-cards-wrap">
-      <div class="hero-art" aria-hidden="true"><span class="blob"></span>
+      <div class="hero-art"><span class="blob" aria-hidden="true"></span>
+        <ul class="agent-tags" dir="ltr"><li>AI Agents</li><li>Generative AI</li><li>RAG</li><li>AI Solutions</li></ul>
         <svg class="robot" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M113 85Q113 15 183 15H329Q399 15 399 85V180Q399 220 359 220H153Q113 220 113 180Z"/>
           <path d="M113 105H80Q55 105 55 130V150Q55 175 80 175H113"/>
