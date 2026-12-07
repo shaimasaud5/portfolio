@@ -562,12 +562,17 @@ html[data-lang="ar"] .hero .kicker{font-size:clamp(24px,7vw,48px);line-height:1.
 .typing::after{content:"";display:inline-block;width:3px;height:.8em;margin-inline-start:5px;vertical-align:baseline;background:var(--accent1);animation:caret 1s steps(1) infinite;}
 @keyframes caret{50%{opacity:0;}}
 .robot{overflow:visible;}
-.agent-tags{list-style:none;position:absolute;inset:0;z-index:2;}
-.agent-tags li{position:absolute;white-space:nowrap;padding:8px 15px;border-radius:999px;background:var(--card-strong);border:1px solid var(--border);box-shadow:var(--card-shadow);font-size:13px;font-weight:600;color:var(--text);}
-.agent-tags li:nth-child(1){top:7%;left:-5%;}
-.agent-tags li:nth-child(2){top:11%;right:-3%;}
-.agent-tags li:nth-child(3){bottom:17%;left:-5%;}
-.agent-tags li:nth-child(4){bottom:1%;left:30%;}
+.hero-art .s1{top:-5%;bottom:auto;left:0;right:auto;}
+.hero-art .s2{top:43%;bottom:auto;left:auto;right:-8%;}
+.hero-art .s3{top:48%;bottom:auto;left:-10%;right:auto;}
+.hero-art .leaf{left:auto;right:-13%;top:50%;bottom:auto;}
+@media(max-width:900px){.hero-art .leaf{width:48px;right:-10%;}}
+.hero .based{inset-inline-end:auto;left:0;right:0;bottom:-88px;}
+.agent-arc{position:absolute;left:-10%;top:-10%;width:120%;height:120%;overflow:visible;z-index:2;}
+.agent-arc text{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:3px;text-transform:uppercase;fill:var(--text);}
+html[data-lang="ar"] .agent-arc text{letter-spacing:3px !important;}
+.agent-arc circle{fill:var(--accent1);}
+@media(max-width:900px){.hero .hero-art{margin-top:48px;margin-bottom:60px;}}
 </style>
 </head>
 <body>
@@ -613,7 +618,15 @@ html[data-lang="ar"] .hero .kicker{font-size:clamp(24px,7vw,48px);line-height:1.
     </div>
     <div class="quick-cards-wrap">
       <div class="hero-art"><span class="blob" aria-hidden="true"></span>
-        <ul class="agent-tags" dir="ltr"><li>AI Agents</li><li>Generative AI</li><li>RAG</li><li>AI Solutions</li></ul>
+        <svg class="agent-arc" viewBox="-40 -40 480 480" direction="ltr" role="img" aria-label="AI Solutions, AI Agents, Generative AI, RAG">
+          <path id="arcTop" d="M-12 200A212 212 0 0 1 412 200" fill="none"/>
+          <path id="arcBottom" d="M-26 200A226 226 0 0 0 426 200" fill="none"/>
+          <text text-anchor="middle"><textPath href="#arcTop" startOffset="28%">AI Solutions</textPath></text>
+          <text text-anchor="middle"><textPath href="#arcTop" startOffset="72%">AI Agents</textPath></text>
+          <text text-anchor="middle"><textPath href="#arcBottom" startOffset="28%">Generative AI</textPath></text>
+          <text text-anchor="middle"><textPath href="#arcBottom" startOffset="72%">RAG</textPath></text>
+          <circle cx="200" cy="-18" r="4"/><circle cx="200" cy="418" r="4"/>
+        </svg>
         <svg class="robot" viewBox="0 0 512 512" fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M113 85Q113 15 183 15H329Q399 15 399 85V180Q399 220 359 220H153Q113 220 113 180Z"/>
           <path d="M113 105H80Q55 105 55 130V150Q55 175 80 175H113"/>
@@ -930,6 +943,7 @@ function typeHero(){
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     while(walker.nextNode()){
       const node = walker.currentNode;
+      if(!node.nodeValue.trim()) continue;   /* never blank the spacing between words */
       queue.push({node, text: node.nodeValue, speed: el.classList.contains("tagline") ? 30 : 75});
     }
   });
