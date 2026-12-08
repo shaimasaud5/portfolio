@@ -391,8 +391,8 @@ html[data-lang="ar"] .spread h3{line-height:1.2;letter-spacing:0;}
 .proj-stack{display:flex;flex-direction:column;gap:28px;}
 .pcard{padding:44px;border:1px solid var(--border);border-radius:32px;background:var(--card);box-shadow:var(--card-shadow);margin-bottom:0;gap:56px;}
 @media(max-width:860px){.pcard{padding:26px 22px;gap:30px;}}
-.pcard.flip .spread-art{order:2;}
-@media(max-width:860px){.pcard.flip .spread-art{order:0;}}
+/* all projects: art on the left, description on the right (both languages) */
+@media(min-width:861px){html[dir="rtl"] .pcard{direction:ltr;} html[dir="rtl"] .pcard>.spread-text{direction:rtl;} html[dir="rtl"] .pcard>.spread-art{direction:rtl;}}
 .pcard .spread-no,.pcard .spread-tech span:not(:last-child)::after{color:var(--pc);}
 .pcard .badge-pill{color:var(--pc);background:color-mix(in srgb,var(--pc) 14%,transparent);border-color:color-mix(in srgb,var(--pc) 40%,transparent);}
 .pcard:hover{border-color:color-mix(in srgb,var(--pc) 55%,var(--border));}
@@ -571,6 +571,65 @@ html[data-lang="ar"] .agent-arc text{letter-spacing:3px !important;}
 .hero .hero-art .based{left:auto;right:8px;bottom:-54px;}
 @media(max-width:900px){.hero .hero-art .leaf{right:-32px;}.hero .hero-art .based{right:0;}}
 .hero .hero-art .blob{animation:none;border-radius:41% 59% 41% 59%/50% 54% 46% 50%;}
+/* ===== EXPERIENCE: open timeline, no boxes ===== */
+.exp-list .exp-item{padding:30px 0;position:relative;z-index:2;}
+.exp-head{display:grid;grid-template-columns:1fr auto;grid-template-areas:"period logo" "title logo";column-gap:40px;align-items:center;margin-bottom:12px;}
+.exp-head > div:nth-child(2){grid-area:title;}
+.exp-card .exp-period{grid-area:period;margin:0 0 6px;font-size:13px;letter-spacing:1.5px;color:var(--accent1);}
+.exp-logo{grid-area:logo;width:210px;display:flex;justify-content:flex-end;}
+.exp-logo img{max-width:100%;max-height:52px;}
+.exp-logo span{font-family:var(--serif);font-weight:700;font-size:44px;letter-spacing:6px;color:var(--text);}
+.exp-logo img.logo-site{max-height:50px;}
+html[data-theme="dark"] .exp-logo img{filter:brightness(0) invert(1);opacity:.9;}
+.exp-card h3{font-size:clamp(27px,3vw,36px);line-height:1.2;}
+.exp-card .exp-org{margin:4px 0 0;font-size:15.5px;font-weight:700;color:var(--accent3);}
+.exp-card ul{list-style:none;}
+.exp-card li{position:relative;padding-inline-start:22px;margin-top:8px;font-size:16.5px;line-height:1.7;color:var(--text-dim);}
+.exp-card li{max-width:760px;}
+.exp-card li .pn{display:block;font-weight:700;color:var(--text);}
+.exp-card li::before{content:"✦";position:absolute;inset-inline-start:0;color:var(--accent1);font-size:12px;}
+@media(max-width:760px){.exp-head{grid-template-columns:1fr;grid-template-areas:"logo" "period" "title";row-gap:6px;}.exp-logo{width:auto;justify-content:flex-start;margin-bottom:6px;}.exp-logo img{max-height:40px;}.exp-logo span{font-size:32px;}.exp-card li{font-size:15.5px;}}
+/* ===== Raqeeb: big PRODUCTION moment ===== */
+.shipped{position:relative;margin:14px 0 12px;}
+.shipped-fx{position:absolute;inset:-90px -20px -90px;pointer-events:none;z-index:5;}
+.shipped-fx span{position:absolute;border-radius:2px;}
+#experience .shipped p{display:flex;align-items:flex-start;line-height:1.7;gap:0;margin:0;font-size:16.5px;font-weight:700;color:var(--text);}
+.ship-line{white-space:pre-wrap;}
+.ship-line em{font-style:normal;color:var(--accent1);}
+.shipped p i{flex:none;width:22px;font-style:normal;font-size:12px;line-height:28px;color:var(--accent1);}
+.shipped-word{display:flex;direction:ltr;justify-content:flex-start;font-family:var(--serif);font-size:clamp(40px,8.4vw,104px);line-height:1.05;letter-spacing:.02em;}
+html[data-lang="ar"] .shipped-word{justify-content:flex-end;}
+.shipped-word b{font-weight:700;background:linear-gradient(180deg,#3f9e68,#1f5c46);-webkit-background-clip:text;background-clip:text;color:transparent;}
+html[data-theme="dark"] .shipped-word b{background-image:linear-gradient(180deg,#a8ecc0,#4fb87c);}
+.shipped.go .shipped-word b{animation:shipPop .55s cubic-bezier(.2,1.6,.4,1) both;animation-delay:calc(var(--i) * .09s);}
+@keyframes shipPop{from{opacity:0;transform:translateY(.5em) scale(.4);}to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.shipped p i,.shipped.go .shipped-word b{animation:none;}}
+#experience .exp-card ul.plain li{padding-inline-start:0;}
+#experience .exp-card ul.plain li::before{content:none;}
+@media(max-width:760px){#experience .shipped p{font-size:15.5px;}}
+
+/* ===== Raqeeb: door of light story ===== */
+.rq-door{border-radius:22px !important;background:#27252f !important;cursor:default !important;}
+.rq-door svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr;}
+
+/* ===== Yaqidh ===== */
+.yq-art{border-radius:22px !important;background:radial-gradient(circle at 50% 0%,#33256b,#17122f 72%) !important;border-color:#3d2f78 !important;cursor:default !important;}
+.yq-art svg{position:absolute;inset:0;width:100%;height:100%;direction:ltr;}
+.yq-points{list-style:none;margin:0;padding:0;display:grid;gap:9px;max-width:560px;}
+.yq-points li{position:relative;padding-inline-start:24px;font-size:15.5px;font-weight:600;color:var(--text);line-height:1.7;}
+.yq-points li::before{content:"✦";position:absolute;inset-inline-start:0;color:var(--pc);font-size:12px;}
+
+/* ===== Tammini artwork ===== */
+.tm-art{border-radius:22px !important;background:#e7f2f0 !important;cursor:default !important;}
+.tm-art img{display:block;width:100%;height:100%;object-fit:cover;}
+
+/* ===== Raqeeb: SITE logo ===== */
+.rq-site{display:block;height:42px;width:auto;}
+html[data-theme="dark"] .rq-site{filter:brightness(0) invert(1);opacity:.9;}
+
+/* ===== Tuwaiq logo on project cards ===== */
+.tw-logo{display:block;height:38px;width:auto;}
+html[data-theme="dark"] .tw-logo{filter:brightness(0) invert(1);opacity:.9;}
 </style>
 </head>
 <body>
@@ -661,20 +720,41 @@ html[data-lang="ar"] .agent-arc text{letter-spacing:3px !important;}
       <span class="tl-spark" aria-hidden="true"></span>
       <div class="exp-item">
         <div class="exp-num">01</div>
-        <div>
-          <div class="exp-period" data-i="exp1.period">JAN – JUL 2026</div>
-          <div class="exp-title-row"><h3 data-i="exp1.title">AI Reliability Engineering Intern</h3></div>
-          <div class="exp-org" data-i="exp1.org">Saudi Information Technology Company (SITE) | Platform Operations, SRE Team</div>
-          <p class="body" data-i="exp1.text">Built and deployed Raqeeb (SRE Agent) to production: an AI investigation agent integrated with seven enterprise platforms, with a RAG pipeline on ChromaDB.</p>
+        <div class="exp-card">
+          <div class="exp-head">
+            <div class="exp-logo"><img class="logo-site" src="assets/site-logo.png" alt="SITE"></div>
+            <div>
+              <h3 data-i="exp1.title">AI Reliability Engineering Intern</h3>
+              <div class="exp-org" data-i="exp1.org">Saudi Information Technology Company (SITE) | Platform Operations, SRE Team</div>
+            </div>
+            <div class="exp-period" data-i="exp1.period">JAN – JUL 2026</div>
+          </div>
+          <div class="shipped" id="shipped"><div class="shipped-fx" aria-hidden="true"></div><p><i aria-hidden="true">✦</i><span class="ship-line"><span data-i="exp1.ship">Raqeeb</span><br><em data-i="exp1.init">my own initiative</em><span data-i="exp1.ship2">, is live in</span></span></p><div class="shipped-word" role="img" aria-label="Production"><b style="--i:0">P</b><b style="--i:1">R</b><b style="--i:2">O</b><b style="--i:3">D</b><b style="--i:4">U</b><b style="--i:5">C</b><b style="--i:6">T</b><b style="--i:7">I</b><b style="--i:8">O</b><b style="--i:9">N</b></div></div>
+          <ul class="plain">
+              <li data-i="exp1.b1">Built and deployed Raqeeb, an autonomous SRE agent running in production that investigates incidents and identifies their root causes</li>
+              <li data-i="exp1.b2">Architected a multi-stage investigation workflow and integrated the agent with seven enterprise platforms for evidence-based, end-to-end investigations</li>
+              <li data-i="exp1.b3">Built a RAG pipeline on ChromaDB: document ingestion, semantic chunking, embeddings and vector retrieval</li>
+              <li data-i="exp1.b4">Designed monitoring, alerting and automated recovery workflows that detect disruptions, notify teams and restore failed services</li>
+              <li data-i="exp1.b5">Maintained the agent's production deployment on Linux using Docker</li>
+          </ul>
         </div>
       </div>
       <div class="exp-item">
         <div class="exp-num">02</div>
-        <div>
-          <div class="exp-period" data-i="exp2.period">OCT – NOV 2026</div>
-          <div class="exp-title-row"><h3 data-i="exp2.title">AI Engineering Trainee</h3></div>
-          <div class="exp-org" data-i="exp2.org">Tuwaiq Academy</div>
-          <p class="body" data-i="exp2.text">Developed Yaqidh, Basira, and Tammini: AI agents and assistants for pull request review, lease contract analysis, and parent notifications.</p>
+        <div class="exp-card">
+          <div class="exp-head">
+            <div class="exp-logo"><img src="assets/tuwaiq-logo.png" alt="Tuwaiq Academy"></div>
+            <div>
+              <h3 data-i="exp2.title">AI Engineering Trainee</h3>
+              <div class="exp-org" data-i="exp2.org">Tuwaiq Academy</div>
+            </div>
+            <div class="exp-period" data-i="exp2.period">OCT – NOV 2026</div>
+          </div>
+          <ul>
+              <li><b class="pn" data-i="exp2.n1">Yaqidh</b><span data-i="exp2.b1">An intelligent security agent that works as both a QA tester and a security tester, built to speed up product releases. It tests the product, finds vulnerabilities and issues, and fixes them.</span></li>
+              <li><b class="pn" data-i="exp2.n2">Basira</b><span data-i="exp2.b2">An assistant that analyzes commercial lease contracts, flags potential risks, offers recommendations and answers questions about the contract through an interactive chatbot.</span></li>
+              <li><b class="pn" data-i="exp2.n3">Tammini</b><span data-i="exp2.b3">A voice agent built around the Madrasati platform that notifies parents about attendance, exams and grades by SMS or phone call.</span></li>
+          </ul>
         </div>
       </div>
     </div>
@@ -713,45 +793,90 @@ html[data-lang="ar"] .agent-arc text{letter-spacing:3px !important;}
         <a class="btn btn-outline" href="https://github.com/shaimasaud5/watheeq" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.57.1.78-.25.78-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.68 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.47.11-3.06 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.77.11 3.06.74.8 1.19 1.83 1.19 3.09 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.07.78 2.16v3.2c0 .31.21.67.79.56A10.52 10.52 0 0 0 23.5 12c0-6.28-5.23-11.5-11.5-11.5z"/></svg><span data-i="hero.github">GitHub</span></a>
       </div>
     </div>
-        <article class="spread pcard flip reveal" id="spreadRaqeeb" style="--pc:#7f9477">
-      <div class="spread-art pc-art-term" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i><span>Raqeeb</span></div>
-        <div class="term-body">
-          <p class="tl t1 bad">⚠ alert detected</p>
-          <p class="tl t2">› checking monitoring tools…</p>
-          <p class="tl t3">› reading logs &amp; metrics…</p>
-          <p class="tl t4 ok">✔ root cause found</p>
-          <p class="tl t5 ok">→ report sent to Mattermost</p>
-        </div>
+        <article class="spread pcard reveal" id="spreadRaqeeb" style="--pc:#7f9477">
+      <div class="spread-art rq-door">
+        <svg viewBox="0 0 400 400" role="img" aria-label="My initiative: Raqeeb searches for the root cause, finds it, draws a door of light and reaches production">
+          <defs>
+            <linearGradient id="rqIn" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#f7c987"/></linearGradient>
+            <linearGradient id="rqFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7c987" stop-opacity=".55"/><stop offset="1" stop-color="#f7c987" stop-opacity="0"/></linearGradient>
+            <radialGradient id="rqGlow"><stop offset="0" stop-color="#f7c987" stop-opacity=".38"/><stop offset="1" stop-color="#f7c987" stop-opacity="0"/></radialGradient>
+            <radialGradient id="rqOrb"><stop offset="0" stop-color="#8dffc8" stop-opacity=".55"/><stop offset="1" stop-color="#8dffc8" stop-opacity="0"/></radialGradient>
+            <filter id="rqRim" x="-20%" y="-20%" width="140%" height="140%"><feMorphology in="SourceAlpha" operator="dilate" radius="1.4"/><feGaussianBlur stdDeviation="2.2" result="b"/><feFlood flood-color="#ffdca3"/><feComposite in2="b" operator="in"/></filter>
+          </defs>
+          <path d="M0 360H400" stroke="#3a3745"/>
+          <g opacity="0"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.6065;0.6581;1" dur="15.5s" repeatCount="indefinite"/><path d="M54 0H94L142 380H6Z" fill="#ffe3ab" opacity=".14"/><ellipse cx="74" cy="381" rx="66" ry="10" fill="#ffe3ab" opacity=".32"/></g>
+          <g><animate attributeName="opacity" values="1;1;0;1" keyTimes="0;0.9613;0.9871;1" dur="15.5s" repeatCount="indefinite"/>
+            <g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6323;0.6839;1" dur="15.5s" repeatCount="indefinite"/><ellipse cx="285" cy="235" rx="210" ry="200" fill="url(#rqGlow)"/><path d="M200 360V180C200 70 370 70 370 180V360Z" fill="url(#rqIn)"/><path d="M200 360H370L400 400H130Z" fill="url(#rqFloor)"/></g>
+            <g transform="translate(200 0)" opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6;0.6129;1" dur="15.5s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="scale" values="1 1;1 1;.07 1;.07 1" keyTimes="0;0.6323;0.6968;1" dur="15.5s" repeatCount="indefinite"/><path d="M0 360V180C0 70 170 70 170 180V360Z" fill="#33303d"/></g></g>
+            <path d="M200 360V180C200 70 370 70 370 180V360" fill="none" stroke="#ffdca3" stroke-width="2.5" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"><animate attributeName="stroke-dashoffset" values="100;100;0;0" keyTimes="0;0.4839;0.6;1" dur="15.5s" repeatCount="indefinite"/></path>
+            <g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0774;0.1226;0.4452;0.4774;1" dur="15.5s" repeatCount="indefinite"/><path d="M234 150L354 196M234 150L240 262M354 196L350 268M240 262L350 268" fill="none" stroke="#77718a" stroke-width="1.4" stroke-dasharray="4 5"/><circle cx="234" cy="150" r="8" fill="#27252f" stroke="#cfc9dd" stroke-width="2"/><circle cx="234" cy="150" r="2.6" fill="#cfc9dd"/><circle cx="354" cy="196" r="8" fill="#27252f" stroke="#cfc9dd" stroke-width="2"/><circle cx="354" cy="196" r="2.6" fill="#cfc9dd"/><circle cx="240" cy="262" r="8" fill="#27252f" stroke="#cfc9dd" stroke-width="2"/><circle cx="240" cy="262" r="2.6" fill="#cfc9dd"/><circle cx="350" cy="268" r="8" fill="#27252f" stroke="#cfc9dd" stroke-width="2"/><circle cx="350" cy="268" r="2.6" fill="#cfc9dd"/><g transform="translate(306 118)"><path d="M0-16L17 13H-17Z" fill="#e5645a" stroke="#ffd0ca" stroke-width="2" stroke-linejoin="round"/><path d="M0-6V3M0 8v.5" stroke="#fff" stroke-width="3" stroke-linecap="round"/><animate attributeName="opacity" values="1;.35;1" dur="1s" repeatCount="indefinite"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.3548;0.3742;1" dur="15.5s" repeatCount="indefinite"/><circle cx="350" cy="268" r="14" fill="none" stroke="#ff7b6e" stroke-width="2"><animate attributeName="r" values="10;24" dur=".9s" repeatCount="indefinite"/><animate attributeName="opacity" values="1;0" dur=".9s" repeatCount="indefinite"/></circle><circle cx="350" cy="268" r="8" fill="#e5645a"/><rect x="206" y="326" width="164" height="24" rx="12" fill="#0f2a1e" stroke="#5dffb0" stroke-opacity=".5"/><text x="288" y="342" text-anchor="middle" font-size="11" font-weight="700" letter-spacing="1.5" fill="#8dffc8">ROOT CAUSE FOUND ✓</text></g></g>
+            <g><animateTransform attributeName="transform" type="translate" values="0 0;0 0;20 0;20 0" keyTimes="0;0.671;0.7355;1" dur="15.5s" repeatCount="indefinite"/>
+              <g>
+                <image href="assets/me.webp" x="44.0" y="220.0" width="60.9" height="160.0" filter="url(#rqRim)" opacity=".4"><animate attributeName="opacity" values="0.4;0.4;1;1" keyTimes="0;0.6323;0.6968;1" dur="15.5s" repeatCount="indefinite"/></image>
+                <image href="assets/me.webp" x="44.0" y="220.0" width="60.9" height="160.0"/>
+              </g>
+              <g opacity="0" transform="translate(-30 20)"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.7548;0.7742;1" dur="15.5s" repeatCount="indefinite"/><path d="M62 172h66q12 0 12 12v6q0 12-12 12h-30l-6 10-6-10H62q-12 0-12-12v-6q0-12 12-12z" fill="#fffaf0"/><text x="95" y="192" text-anchor="middle" font-size="15" font-weight="800" fill="#4a332f">Yesss!</text></g>
+            </g>
+            <g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.0516;0.071;1" dur="15.5s" repeatCount="indefinite"/><animateTransform attributeName="transform" type="translate" values="81.8 285.9;81.8 285.9;190.0 157.0;190.0 157.0;310.0 203.0;310.0 203.0;196.0 269.0;196.0 269.0;306.0 275.0;306.0 275.0;200.0 360.0;200.0 324.0;200.0 288.0;200.0 255.0;200.0 219.0;200.0 186.0;204.8 150.3;222.8 121.6;252.6 103.1;285.0 97.5;319.8 104.0;348.9 123.4;366.1 153.0;370.0 189.0;370.0 222.0;370.0 258.0;370.0 291.0;370.0 327.0;370.0 360.0;268.0 218.0;268.0 218.0" keyTimes="0;0.0516;0.1161;0.1613;0.2;0.2387;0.2774;0.3161;0.3548;0.4516;0.4839;0.4903;0.4968;0.5032;0.5097;0.5161;0.5226;0.529;0.5355;0.5419;0.5484;0.5548;0.5613;0.5677;0.5742;0.5806;0.5871;0.5935;0.6;0.6387;1" dur="15.5s" repeatCount="indefinite"/>
+              <g><animateTransform attributeName="transform" type="scale" values="0.2;0.2;1.15;1.15;0.75;0.75;1.65;1.65" keyTimes="0;0.0516;0.1161;0.4516;0.4839;0.6;0.6387;1" dur="15.5s" repeatCount="indefinite"/><circle r="48" fill="url(#rqOrb)"/>
+              <g transform="scale(.13) translate(-256 -258)" fill="#fbf3ec" stroke="#4a332f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M113 105H80Q55 105 55 130V150Q55 175 80 175H113M399 105H432Q457 105 457 130V150Q457 175 432 175H399"/>
+                <path d="M113 85Q113 15 183 15H329Q399 15 399 85V180Q399 220 359 220H153Q113 220 113 180Z"/>
+                <rect x="170" y="80" width="62" height="72" rx="6" fill="#e9bdb3"/><rect x="282" y="80" width="62" height="72" rx="6" fill="#e9bdb3"/>
+                <g fill="#4a332f" stroke="none"><rect x="191" y="103" width="22" height="28" rx="3"/><rect x="303" y="103" width="22" height="28" rx="3"/><animateTransform attributeName="transform" type="translate" values="-10 0;12 0;12 6;-10 0" dur="2.2s" repeatCount="indefinite"/></g>
+                <path d="M170 220V268M342 220V268" fill="none"/>
+                <rect x="120" y="268" width="272" height="232" rx="38"/>
+                <rect x="162" y="318" width="190" height="132" rx="5" fill="#c7d3c0"/>
+                <path d="M120 296H42V378M14 432V406Q14 378 42 378Q70 378 70 406V432" fill="none"/>
+              </g>
+              <path d="M24 8L33 3" stroke="#4a332f" stroke-width="7" stroke-linecap="round"/><path d="M24 8L33 3" stroke="#fbf3ec" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="38" cy="-6" r="15" fill="#bfe8ff" fill-opacity=".28" stroke="#4a332f" stroke-width="5.5"/><circle cx="38" cy="-6" r="15" fill="none" stroke="#fbf3ec" stroke-width="2"/>
+              <path d="M30-11Q33-16 39-16" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              </g>
+              <g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.671;0.7032;1" dur="15.5s" repeatCount="indefinite"/><text y="78" text-anchor="middle" font-size="19" font-weight="800" fill="#4a332f">Raqeeb</text></g>
+            </g>
+            <g><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.6452;0.6839;1" dur="15.5s" repeatCount="indefinite"/><text x="204" y="56" text-anchor="middle" font-size="26" font-weight="700" letter-spacing="5" fill="#ffe3ab">MY INITIATIVE</text></g>
+            <g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6968;0.7355;1" dur="15.5s" repeatCount="indefinite"/><text x="204" y="56" text-anchor="middle" font-size="28" font-weight="700" letter-spacing="8" fill="#ffe3ab">PRODUCTION</text></g>
+            <g opacity="0" aria-hidden="true"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.6968;0.7226;1" dur="15.5s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="translate" values="396.5 -12;412.0 130;388.7 270;401.6 414" dur="3.77s" begin="-0.27s" repeatCount="indefinite"/><g transform="scale(4.8)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="0.96s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="2.8 -12;11.8 130;-1.7 270;5.8 414" dur="2.67s" begin="-1.16s" repeatCount="indefinite"/><g transform="scale(6.8)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="0.76s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="21.8 -12;38.6 130;13.5 270;27.4 414" dur="2.82s" begin="-0.63s" repeatCount="indefinite"/><g transform="scale(8.5)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="1.36s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="36.6 -12;56.6 130;26.6 270;43.2 414" dur="4.36s" begin="-0.20s" repeatCount="indefinite"/><g transform="scale(6.2)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="0.90s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="39.6 -12;50.1 130;34.3 270;43.1 414" dur="3.16s" begin="-2.58s" repeatCount="indefinite"/><g transform="scale(4.6)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="1.11s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="171.2 -12;180.0 130;166.7 270;174.1 414" dur="3.59s" begin="-0.23s" repeatCount="indefinite"/><g transform="scale(6.0)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="0.84s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="183.7 -12;198.0 130;176.5 270;188.4 414" dur="3.17s" begin="-1.85s" repeatCount="indefinite"/><g transform="scale(6.4)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="0.91s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="197.6 -12;213.0 130;189.9 270;202.7 414" dur="3.04s" begin="-1.75s" repeatCount="indefinite"/><g transform="scale(7.8)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="1.31s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="208.0 -12;221.9 130;201.1 270;212.6 414" dur="4.36s" begin="-0.52s" repeatCount="indefinite"/><g transform="scale(5.6)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="1.23s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="208.1 -12;226.8 130;198.8 270;214.4 414" dur="2.67s" begin="-1.78s" repeatCount="indefinite"/><g transform="scale(6.7)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="1.10s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="234.3 -12;250.4 130;226.2 270;239.6 414" dur="3.85s" begin="-2.29s" repeatCount="indefinite"/><g transform="scale(5.7)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="1.02s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="135.2 -12;144.1 130;130.8 270;138.2 414" dur="3.45s" begin="-2.29s" repeatCount="indefinite"/><g transform="scale(9.2)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="1.19s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="143.1 -12;156.5 130;136.4 270;147.5 414" dur="4.08s" begin="-1.16s" repeatCount="indefinite"/><g transform="scale(9.5)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="1.17s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="142.2 -12;151.1 130;137.8 270;145.2 414" dur="2.90s" begin="-0.34s" repeatCount="indefinite"/><g transform="scale(6.5)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="1.24s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="156.1 -12;165.2 130;151.5 270;159.1 414" dur="3.30s" begin="-2.88s" repeatCount="indefinite"/><g transform="scale(5.4)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="1.01s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="176.1 -12;188.0 130;170.2 270;180.1 414" dur="4.07s" begin="-3.52s" repeatCount="indefinite"/><g transform="scale(8.9)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="0.99s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="184.0 -12;194.5 130;178.8 270;187.5 414" dur="4.32s" begin="-0.65s" repeatCount="indefinite"/><g transform="scale(8.9)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="0.86s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="193.2 -12;201.2 130;189.1 270;195.9 414" dur="3.66s" begin="-0.96s" repeatCount="indefinite"/><g transform="scale(6.7)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="0.99s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="207.6 -12;222.8 130;200.0 270;212.6 414" dur="4.32s" begin="-2.98s" repeatCount="indefinite"/><g transform="scale(7.1)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="1.13s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="225.4 -12;245.6 130;215.3 270;232.1 414" dur="4.22s" begin="-3.29s" repeatCount="indefinite"/><g transform="scale(4.3)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="1.26s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="231.4 -12;240.2 130;226.9 270;234.3 414" dur="2.79s" begin="-1.77s" repeatCount="indefinite"/><g transform="scale(6.2)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="0.75s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="239.4 -12;247.4 130;235.4 270;242.0 414" dur="3.21s" begin="-0.17s" repeatCount="indefinite"/><g transform="scale(4.9)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="0.81s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="248.9 -12;265.5 130;240.6 270;254.4 414" dur="2.65s" begin="-2.31s" repeatCount="indefinite"/><g transform="scale(6.0)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="0.80s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="263.6 -12;283.5 130;253.7 270;270.2 414" dur="3.26s" begin="-0.40s" repeatCount="indefinite"/><g transform="scale(5.9)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="1.40s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="279.6 -12;292.4 130;273.2 270;283.8 414" dur="2.75s" begin="-0.28s" repeatCount="indefinite"/><g transform="scale(6.7)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="0.89s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="298.5 -12;313.9 130;290.8 270;303.6 414" dur="2.64s" begin="-2.51s" repeatCount="indefinite"/><g transform="scale(4.9)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="0.80s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="304.5 -12;324.5 130;294.4 270;311.1 414" dur="3.55s" begin="-3.47s" repeatCount="indefinite"/><g transform="scale(4.1)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="1.19s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="310.5 -12;325.9 130;302.8 270;315.6 414" dur="2.90s" begin="-2.24s" repeatCount="indefinite"/><g transform="scale(6.0)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="1.25s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="323.5 -12;343.5 130;313.6 270;330.2 414" dur="4.06s" begin="-4.00s" repeatCount="indefinite"/><g transform="scale(5.2)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="1.26s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="345.0 -12;358.0 130;338.5 270;349.3 414" dur="3.01s" begin="-1.56s" repeatCount="indefinite"/><g transform="scale(8.1)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="0.72s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="340.9 -12;362.2 130;330.2 270;348.0 414" dur="3.07s" begin="-2.12s" repeatCount="indefinite"/><g transform="scale(5.5)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="1.01s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="370.7 -12;381.8 130;365.2 270;374.4 414" dur="4.32s" begin="-1.57s" repeatCount="indefinite"/><g transform="scale(9.4)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffd45e"><animate attributeName="opacity" values="1;.35;1" dur="0.86s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="367.6 -12;387.3 130;357.7 270;374.2 414" dur="3.72s" begin="-3.35s" repeatCount="indefinite"/><g transform="scale(5.1)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#fff3d1"><animate attributeName="opacity" values="1;.35;1" dur="1.04s" repeatCount="indefinite"/></path></g></g><g><animateTransform attributeName="transform" type="translate" values="388.4 -12;409.1 130;378.0 270;395.3 414" dur="2.75s" begin="-1.82s" repeatCount="indefinite"/><g transform="scale(8.4)"><path d="M0-1Q.15-.15 1 0Q.15.15 0 1Q-.15.15-1 0Q-.15-.15 0-1Z" fill="#ffe3ab"><animate attributeName="opacity" values="1;.35;1" dur="1.25s" repeatCount="indefinite"/></path></g></g></g>
+          </g>
+        </svg>
       </div>
       <div class="spread-text">
         <span class="spread-no">02</span>
-        <span class="badge-pill" data-i="r.badge">In Production</span>
+        <img class="rq-site" src="assets/site-logo.png" alt="SITE">
         <h3 data-i="r.title">Raqeeb (SRE Agent)</h3>
         <p class="spread-desc" data-i="r.desc">Raqeeb operates in two modes. In proactive mode, it continuously monitors the infrastructure, and the moment it detects an issue, it starts a root-cause investigation across multiple monitoring and DevOps tools, then sends a comprehensive report to Mattermost. In reactive mode, it waits for a user request before starting its investigation.</p>
         <p class="spread-tech"><span>Linux</span><span>Docker</span><span>ChromaDB</span><span>RAG</span><span>Playbook</span><span>System Prompt</span><span>MCP</span></p><span class="internal-note" data-i="internal">Internal project</span>
       </div>
     </article>
-    <article class="spread pcard reveal" id="spreadYaqidh" style="--pc:#9a7b4f">
-      <div class="spread-art pc-art-term" aria-hidden="true">
-        <div class="term-bar"><i></i><i></i><i></i><span>Yaqidh</span></div>
-        <div class="term-body">
-          <p class="tl t1">› pull request received</p>
-          <p class="tl t2">› QA agent: Playwright</p>
-          <p class="tl t3">› security agent: Semgrep</p>
-          <p class="tl t4">› security agent: Trivy</p>
-          <p class="tl t5 ok">✔ review complete</p>
-        </div>
+    <article class="spread pcard reveal" id="spreadYaqidh" style="--pc:#7c5cff">
+      <div class="spread-art yq-art">
+        <svg viewBox="0 0 400 400" role="img" aria-label="The product goes through a QA gate that finds and fixes a bug, then a security gate that finds and fixes a vulnerability, and is ready to release">
+          <g><animate attributeName="opacity" values="1;1;0;1" keyTimes="0;0.9538;0.9846;1" dur="13s" repeatCount="indefinite"/><g opacity="1"><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;0.3846;0.4000;1" dur="13s" repeatCount="indefinite"/><text x="200" y="52" text-anchor="middle" font-size="27" font-weight="800" fill="#7cc8ff" >QA Tester</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4000;0.4154;0.7846;0.8000;1" dur="13s" repeatCount="indefinite"/><text x="200" y="52" text-anchor="middle" font-size="27" font-weight="800" fill="#ff8ba3" >Security Tester</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.8000;0.8154;1" dur="13s" repeatCount="indefinite"/><text x="200" y="52" text-anchor="middle" font-size="27" font-weight="800" fill="#7df0b4" >Ready to release ✓</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0462;0.0538;0.1692;0.1769;1" dur="13s" repeatCount="indefinite"/><text x="200" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#c9c0f2" >testing the product…</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1692;0.1769;0.2462;0.2538;1" dur="13s" repeatCount="indefinite"/><text x="200" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#ffd479" >bug found!</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2462;0.2538;0.3385;0.3462;1" dur="13s" repeatCount="indefinite"/><text x="200" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#ffd479" >fixing it now…</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.3385;0.3462;0.3846;0.3923;1" dur="13s" repeatCount="indefinite"/><text x="200" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#7df0b4" >fixed ✓</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4462;0.4538;0.5538;0.5615;1" dur="13s" repeatCount="indefinite"/><text x="200" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#c9c0f2" >hunting vulnerabilities…</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5538;0.5615;0.6308;0.6385;1" dur="13s" repeatCount="indefinite"/><text x="200" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#ffd479" >vulnerability found!</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6308;0.6385;0.7231;0.7308;1" dur="13s" repeatCount="indefinite"/><text x="200" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#ffd479" >fixing it now…</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.7231;0.7308;0.7846;0.7923;1" dur="13s" repeatCount="indefinite"/><text x="200" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#7df0b4" >fixed ✓</text></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.8154;0.8231;1" dur="13s" repeatCount="indefinite"/><text x="200" y="82" text-anchor="middle" font-size="15" font-weight="600" fill="#c9c0f2" >tested, secured and fixed</text></g><rect x="14" y="312" width="372" height="16" rx="8" fill="#35295f"/><circle cx="34" cy="320" r="4.5" fill="#6c5aa8"/><circle cx="71" cy="320" r="4.5" fill="#6c5aa8"/><circle cx="108" cy="320" r="4.5" fill="#6c5aa8"/><circle cx="145" cy="320" r="4.5" fill="#6c5aa8"/><circle cx="182" cy="320" r="4.5" fill="#6c5aa8"/><circle cx="219" cy="320" r="4.5" fill="#6c5aa8"/><circle cx="256" cy="320" r="4.5" fill="#6c5aa8"/><circle cx="293" cy="320" r="4.5" fill="#6c5aa8"/><circle cx="330" cy="320" r="4.5" fill="#6c5aa8"/><circle cx="367" cy="320" r="4.5" fill="#6c5aa8"/><path d="M54 312V170Q112 106 170 170V312" fill="none" stroke="#7cc8ff" stroke-width="7" opacity=".5"/><text x="112" y="356" text-anchor="middle" font-size="16" font-weight="800" fill="#7cc8ff" >QA</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0769;0.0923;0.3769;0.3923;1" dur="13s" repeatCount="indefinite"/><path d="M58 312V171Q112 112 166 171V312Z" fill="#7cc8ff" opacity=".16"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.0769;0.0923;0.1692;0.1846;1" dur="13s" repeatCount="indefinite"/><rect x="62" y="180" width="100" height="5" rx="2.5" fill="#7cc8ff"><animate attributeName="y" values="180;180;304;180;180" keyTimes="0;0.0769;0.1231;0.1692;1" dur="13s" repeatCount="indefinite"/></rect></g><path d="M216 312V170Q274 106 332 170V312" fill="none" stroke="#ff8ba3" stroke-width="7" opacity=".5"/><text x="274" y="356" text-anchor="middle" font-size="16" font-weight="800" fill="#ff8ba3" >Security</text><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4615;0.4769;0.7615;0.7769;1" dur="13s" repeatCount="indefinite"/><path d="M220 312V171Q274 112 328 171V312Z" fill="#ff8ba3" opacity=".16"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.4615;0.4769;0.5538;0.5692;1" dur="13s" repeatCount="indefinite"/><rect x="224" y="180" width="100" height="5" rx="2.5" fill="#ff8ba3"><animate attributeName="y" values="180;180;304;180;180" keyTimes="0;0.4615;0.5077;0.5538;1" dur="13s" repeatCount="indefinite"/></rect></g><g><animateTransform attributeName="transform" type="translate" values="40 0;112 0;112 0;274 0;274 0;344 0;344 0" keyTimes="0;0.0769;0.3846;0.4615;0.7692;0.8308;1" dur="13s" repeatCount="indefinite"/><rect x="-33" y="248" width="66" height="62" rx="9" fill="#f4f1ff"/><path d="M-33 266H33" stroke="#cfc4f5" stroke-width="3"/><circle cx="-23" cy="257" r="3" fill="#f08a8a"/><circle cx="-13" cy="257" r="3" fill="#f2c866"/><circle cx="-3" cy="257" r="3" fill="#7fd6a0"/><path d="M-20 280H18M-20 292H8" stroke="#d6d0ee" stroke-width="6" stroke-linecap="round"/><g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.8308;0.8462;1" dur="13s" repeatCount="indefinite"/><rect x="-33" y="248" width="66" height="62" rx="9" fill="none" stroke="#2fd28a" stroke-width="4"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.1692;0.1846;0.3385;0.3538;1" dur="13s" repeatCount="indefinite"/><circle cx="30" cy="248" r="15" fill="#ff8a3d" stroke="#fff" stroke-width="3"/><path d="M30 241v8M30 254v.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.3385;0.3538;1" dur="13s" repeatCount="indefinite"/><circle cx="30" cy="248" r="15" fill="#2fd28a" stroke="#fff" stroke-width="3"/><path d="M24 248l4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.5538;0.5692;0.7231;0.7385;1" dur="13s" repeatCount="indefinite"/><circle cx="-30" cy="248" r="15" fill="#e5486a" stroke="#fff" stroke-width="3"/><path d="M-30 241v8M-30 254v.5" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1" keyTimes="0;0.7231;0.7385;1" dur="13s" repeatCount="indefinite"/><circle cx="-30" cy="248" r="15" fill="#2fd28a" stroke="#fff" stroke-width="3"/><path d="M-36 248l4.5 4.5 8-9" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.2462;0.2615;0.3385;0.3538;1" dur="13s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-22 148 236;18 148 236;-22 148 236" dur=".6s" repeatCount="indefinite"/><path d="M148 236L162 196" stroke="#ffd479" stroke-width="9" stroke-linecap="round"/><path d="M137 228a14 14 0 1 0 22 3l-8 9-9-2z" fill="#ffd479"/></g><g fill="#fff3c4"><circle cx="130" cy="228" r="2.6"><animate attributeName="opacity" values="1;0;1" dur=".4s" repeatCount="indefinite"/></circle><circle cx="154" cy="256" r="2.2"><animate attributeName="opacity" values="0;1;0" dur=".5s" repeatCount="indefinite"/></circle></g></g><g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.6308;0.6462;0.7231;0.7385;1" dur="13s" repeatCount="indefinite"/><g><animateTransform attributeName="transform" type="rotate" values="-22 244 236;18 244 236;-22 244 236" dur=".6s" repeatCount="indefinite"/><path d="M244 236L258 196" stroke="#ffd479" stroke-width="9" stroke-linecap="round"/><path d="M233 228a14 14 0 1 0 22 3l-8 9-9-2z" fill="#ffd479"/></g><g fill="#fff3c4"><circle cx="226" cy="228" r="2.6"><animate attributeName="opacity" values="1;0;1" dur=".4s" repeatCount="indefinite"/></circle><circle cx="250" cy="256" r="2.2"><animate attributeName="opacity" values="0;1;0" dur=".5s" repeatCount="indefinite"/></circle></g></g></g>
+        </svg>
       </div>
       <div class="spread-text">
         <span class="spread-no">03</span>
-        <span class="badge-pill" data-i="y.badge">Tuwaiq</span>
+        <img class="tw-logo" src="assets/tuwaiq-logo.png" alt="Tuwaiq Academy">
         <h3 data-i="y.title">Yaqidh</h3>
-        <p class="spread-desc" data-i="y.desc">Yaqidh is a security agent that automates GitHub Pull Request reviews in two stages: a QA Tester Agent using Playwright, and a Security Tester Agent using Semgrep and Trivy.</p>
-        <p class="spread-tech"><span>Playwright</span><span>Semgrep</span><span>Trivy</span><span>Docker</span><span>Render</span></p>
+        <p class="spread-desc" data-i="y.desc">A release companion that takes a product from discovery to approval, with evidence. It works as both a QA tester and a security tester: every pull request is checked automatically, each issue is explained to the developer, and fixes are proposed to speed up the release.</p>
+        <ul class="yq-points"><li data-i="y.h1">Two gates before release: quality, then security</li><li data-i="y.h2">Security fixes are tested in an isolated sandbox before the developer sees them</li><li data-i="y.h3">Re-scans after every change to prove issues are really closed</li><li data-i="y.h4">Humans make the final call, backed by a full evidence trail</li></ul>
+        <p class="spread-tech"><span>AI Agents</span><span>MCP</span><span>GitHub</span><span>Docker</span></p>
       </div>
     </article>
-    <article class="spread pcard flip reveal" id="spreadResq" style="--pc:#6f8fa6">
+    <article class="spread pcard reveal" id="spreadTammini" style="--pc:#5f8f8b">
+      <div class="spread-art tm-art">
+        <img src="assets/tammini.jpg" width="1200" height="1200" loading="lazy" alt="Tammini: the agent's SMS message and phone call to a parent">
+      </div>
+      <div class="spread-text">
+        <span class="spread-no">04</span>
+        <img class="tw-logo" src="assets/tuwaiq-logo.png" alt="Tuwaiq Academy">
+        <h3 data-i="exp2.n3">Tammini</h3>
+        <p class="spread-desc" data-i="exp2.b3">A voice agent built around the Madrasati platform that notifies parents about attendance, exams and grades by SMS or phone call.</p>
+        <p class="spread-tech"><span>Voice Agent</span><span>SMS</span><span>Phone Calls</span></p>
+      </div>
+    </article>
+    <article class="spread pcard reveal" id="spreadResq" style="--pc:#6f8fa6">
       <div class="spread-art pc-art-radar" aria-hidden="true">
         <svg viewBox="0 0 300 300">
           <defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7f9477" stop-opacity=".55"/><stop offset="1" stop-color="#7f9477" stop-opacity="0"/></linearGradient>
@@ -768,8 +893,8 @@ html[data-lang="ar"] .agent-arc text{letter-spacing:3px !important;}
         </svg>
       </div>
       <div class="spread-text">
-        <span class="spread-no">04</span>
-        <span class="badge-pill" data-i="q.badge">Tuwaiq</span>
+        <span class="spread-no">05</span>
+        <img class="tw-logo" src="assets/tuwaiq-logo.png" alt="Tuwaiq Academy">
         <h3 data-i="q.title">ResQDrone</h3>
         <p class="spread-desc" data-i="q.desc">ResQDrone is a smart search-and-rescue drone, built by training an object-detection dataset to identify people in the field.</p>
         <p class="spread-tech"><span>PX4</span><span>YOLOv8</span><span>MAVSDK</span><span>QGroundControl</span><span>Linux</span></p>
@@ -787,7 +912,7 @@ html[data-lang="ar"] .agent-arc text{letter-spacing:3px !important;}
         <span class="pulse-note">auto-recovery</span>
       </div>
       <div class="spread-text">
-        <span class="spread-no">05</span>
+        <span class="spread-no">06</span>
         <span class="badge-pill" data-i="m.badge">SITE Internship</span>
         <h3 data-i="m.title">SRE Monitoring & Automated Recovery Pipeline</h3>
         <p class="spread-desc" data-i="m.desc">An end-to-end monitoring pipeline with live dashboards, instant alerts when availability drops, and a self-healing mechanism that automatically restarts failed services, reducing downtime without manual intervention.</p>
@@ -866,8 +991,9 @@ html[data-lang="ar"] .agent-arc text{letter-spacing:3px !important;}
 <script>
 const i18n = {
   en: {
+"exp2.n1":"Yaqidh","exp2.b1":"An intelligent security agent that works as both a QA tester and a security tester, built to speed up product releases. It tests the product, finds vulnerabilities and issues, and fixes them.","exp2.n2":"Basira","exp2.b2":"An assistant that analyzes commercial lease contracts, flags potential risks, offers recommendations and answers questions about the contract through an interactive chatbot.","exp2.n3":"Tammini","exp2.b3":"A voice agent built around the Madrasati platform that notifies parents about attendance, exams and grades by SMS or phone call.","exp1.ship":"Raqeeb","exp1.init":"my own initiative","exp1.ship2":", is live in","exp1.b1":"Built and deployed Raqeeb, an autonomous SRE agent running in production that investigates incidents and identifies their root causes","exp1.b2":"Architected a multi-stage investigation workflow and integrated the agent with seven enterprise platforms for evidence-based, end-to-end investigations","exp1.b3":"Built a RAG pipeline on ChromaDB: document ingestion, semantic chunking, embeddings and vector retrieval","exp1.b4":"Designed monitoring, alerting and automated recovery workflows that detect disruptions, notify teams and restore failed services","exp1.b5":"Maintained the agent's production deployment on Linux using Docker",
 "hero.hello":"Hi, I\'m",
-"exp2.period":"OCT – NOV 2026","exp2.text":"Developed Yaqidh, Basira, and Tammini: AI agents and assistants for pull request review, lease contract analysis, and parent notifications.","y.badge":"Tuwaiq","y.title":"Yaqidh","y.desc":"Yaqidh is a security agent that automates GitHub Pull Request reviews in two stages: a QA Tester Agent using Playwright, and a Security Tester Agent using Semgrep and Trivy.",
+"exp2.period":"OCT – NOV 2026","exp2.text":"Developed Yaqidh, Basira, and Tammini: AI agents and assistants for pull request review, lease contract analysis, and parent notifications.","y.badge":"Tuwaiq","y.title":"Yaqidh","y.desc":"A release companion that takes a product from discovery to approval, with evidence. It works as both a QA tester and a security tester: every pull request is checked automatically, each issue is explained to the developer, and fixes are proposed to speed up the release.","y.h1":"Two gates before release: quality, then security","y.h2":"Security fixes are tested in an isolated sandbox before the developer sees them","y.h3":"Re-scans after every change to prove issues are really closed","y.h4":"Humans make the final call, backed by a full evidence trail",
     "logo.name":"Shaima Alrewaished","hero.kicker":"HI, I'M SHAIMA ALREWAISHED","hero.t1":"AI","hero.t2":"Engineer","nav.talk":"Let's talk","hero.based":"BASED IN","hero.city":"RIYADH",
     "nav.home":"Home","nav.about":"About","nav.experience":"Experience","nav.projects":"Projects","nav.skills":"Skills","nav.contact":"Contact",
     "hero.title":"Hi, I'm Shaima Alrewaished",
@@ -895,8 +1021,9 @@ const i18n = {
     "empty":"More projects coming soon.","internal":"Internal project"
   },
   ar: {
+"exp2.n1":"يقظ","exp2.b1":"وكيل أمني ذكي يشتغل كمختبِر جودة (QA Tester) ومختبِر أمني (Security Tester)، هدفه تسريع إطلاق المنتجات: يفحص المنتج، ويكتشف الثغرات والمشاكل، ويصلحها.","exp2.n2":"بصيرة","exp2.b2":"مساعد يحلل عقود الإيجار التجارية، ويكشف المخاطر المحتملة، ويقدم توصيات، ويجيب عن أسئلة العقد عبر شات بوت تفاعلي.","exp2.n3":"طمّني","exp2.b3":"وكيل صوتي مبني حول منصة مدرستي، يبلّغ أولياء الأمور بالحضور والاختبارات والدرجات عبر رسائل SMS أو مكالمة هاتفية.","exp1.ship":"رقيب","exp1.init":"مبادرتي الشخصية","exp1.ship2":"، شغّال في","exp1.b1":"بنيت ونشرت رقيب، إيجنت SRE مستقل يعمل في بيئة البرودكشن، يحقق في الحوادث ويحدد أسبابها الجذرية","exp1.b2":"صممت مسار تحقيق متعدد المراحل، وربطت الإيجنت بسبع منصات مؤسسية ليحلل الحوادث بالأدلة ويؤتمت التحقيق من أوله لآخره","exp1.b3":"بنيت RAG pipeline باستخدام ChromaDB: استيعاب المستندات، والتقسيم الدلالي، وتوليد الـ embeddings، والاسترجاع المتجهي","exp1.b4":"صممت مسارات للمراقبة والتنبيه والاسترداد التلقائي تكتشف الأعطال وتبلّغ الفرق وتعيد تشغيل الخدمات المتعطلة","exp1.b5":"توليت تشغيل الإيجنت في البرودكشن على Linux باستخدام Docker",
 "hero.hello":"أهلًا، أنا",
-"exp2.period":"أكتوبر – نوفمبر ٢٠٢٦","exp2.text":"طوّرت يقظ وبصيرة وطمّني: وكلاء ومساعدين بالذكاء الاصطناعي لمراجعة طلبات الدمج، وتحليل عقود الإيجار، وإشعار أولياء الأمور.","y.badge":"طويق","y.title":"يقظ","y.desc":"يقظ وكيل أمني يؤتمت مراجعة طلبات الدمج (Pull Requests) في GitHub على مرحلتين: وكيل اختبار جودة باستخدام Playwright، ووكيل اختبار أمني باستخدام Semgrep وTrivy.",
+"exp2.period":"أكتوبر – نوفمبر ٢٠٢٦","exp2.text":"طوّرت يقظ وبصيرة وطمّني: وكلاء ومساعدين بالذكاء الاصطناعي لمراجعة طلبات الدمج، وتحليل عقود الإيجار، وإشعار أولياء الأمور.","y.badge":"طويق","y.title":"يقظ","y.desc":"رفيق الإطلاق: ياخذ المنتج من الاكتشاف إلى الموافقة، بالدليل. يشتغل كمختبِر جودة ومختبِر أمني: يفحص كل طلب دمج تلقائياً، ويشرح كل مشكلة للمطوّر، ويقترح إصلاحها عشان يتسرّع الإطلاق.","y.h1":"بوابتين قبل الإطلاق: الجودة ثم الأمن","y.h2":"الإصلاح الأمني يتجرّب في بيئة معزولة قبل ما يشوفه المطوّر","y.h3":"يعيد الفحص بعد كل تعديل عشان يثبت إن المشكلة انقفلت فعلاً","y.h4":"القرار النهائي للإنسان، ومعه سجل أدلة كامل",
     "logo.name":"شيماء الرويشد","hero.kicker":"أهلًا، أنا شيماء الرويشد","hero.t1":"مهندسة","hero.t2":"ذكاء اصطناعي","nav.talk":"يلا نتواصل","hero.based":"مقيمة في","hero.city":"الرياض",
     "nav.home":"الرئيسية","nav.about":"نبذة","nav.experience":"الخبرات","nav.projects":"المشاريع","nav.skills":"المهارات","nav.contact":"تواصل",
     "hero.title":"مرحبًا، أنا شيماء الرويشد",
@@ -1015,6 +1142,29 @@ document.getElementById("mailBtn").addEventListener("click",()=>{
   try{ navigator.clipboard.writeText("shalrewaished@gmail.com").then(()=>{ const t=document.getElementById("toast"); t.classList.add("show"); setTimeout(()=>t.classList.remove("show"),2200); }).catch(()=>{}); }catch(e){}
 });
 
+/* Raqeeb reaches production: letters pop in, then confetti */
+(function(){
+  const el=document.getElementById("shipped"); if(!el) return;
+  const fx=el.querySelector(".shipped-fx"), word=el.querySelector(".shipped-word");
+  const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const cols=["#c4785f","#e3b653","#9bad92","#3f9e68","#6f8fa6","#e6ab94"];
+  const R=(a,b)=>a+Math.random()*(b-a);
+  function burst(){
+    const w=word.getBoundingClientRect(), f=fx.getBoundingClientRect();
+    for(let i=0;i<70;i++){
+      const p=document.createElement("span");
+      p.style.cssText=`left:${R(w.left,w.right)-f.left}px;top:${w.top+w.height/2-f.top}px;width:${R(6,10)}px;height:${R(10,18)}px;background:${cols[i%cols.length]}`;
+      fx.appendChild(p);
+      const dx=R(-110,110), up=R(40,140), turn=R(-540,540);
+      p.animate([{transform:"translate(0,0)",opacity:1},{transform:`translate(${dx}px,${-up}px) rotate(${turn/2}deg)`,opacity:1,offset:.45},{transform:`translate(${dx*1.3}px,${R(30,110)}px) rotate(${turn}deg)`,opacity:0}],{duration:R(1300,2200),easing:"ease-out",fill:"both"}).onfinish=()=>p.remove();
+    }
+  }
+  let timer;
+  new IntersectionObserver(es=>es.forEach(e=>{
+    if(e.isIntersecting){ el.classList.add("go"); if(!reduce) timer=setTimeout(burst,1000); }
+    else { el.classList.remove("go"); clearTimeout(timer); }
+  }),{threshold:.9}).observe(el);
+})();
 /* Watheeq celebration: gold shimmer on the name + big card-wide confetti */
 (function(){
   const card=document.getElementById("spreadWatheeq"), box=document.getElementById("cardConfetti"), wrap=document.getElementById("titleWrap");
@@ -1089,6 +1239,28 @@ const savedTheme = localStorage.getItem("portfolio-theme") || "light";
 const savedLang = localStorage.getItem("portfolio-lang") || "en";
 applyTheme(savedTheme);
 applyLang(savedLang);
+</script>
+<script>
+/* Raqeeb story starts from the beginning when it scrolls into view */
+(function(){
+  var s=document.querySelector('.rq-door svg'); if(!s||!s.setCurrentTime) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){s.pauseAnimations();s.setCurrentTime(12);return;}
+  if(!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){
+    if(e[0].isIntersecting){s.setCurrentTime(0);s.unpauseAnimations();}else{s.pauseAnimations();}
+  },{threshold:.5}).observe(s);
+})();
+</script>
+<script>
+/* Yaqidh story starts from the beginning when it scrolls into view */
+(function(){
+  var s=document.querySelector('.yq-art svg'); if(!s||!s.setCurrentTime) return;
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches){s.pauseAnimations();s.setCurrentTime(11.6);return;}
+  if(!('IntersectionObserver' in window)) return;
+  new IntersectionObserver(function(e){
+    if(e[0].isIntersecting){s.setCurrentTime(0);s.unpauseAnimations();}else{s.pauseAnimations();}
+  },{threshold:.5}).observe(s);
+})();
 </script>
 </body>
 </html>
