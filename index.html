@@ -639,6 +639,10 @@ html[dir="rtl"] .about-wrap .ab-name,html[dir="rtl"] .about-wrap .ab-key{font-st
 .about-wrap .ab-link:hover{text-decoration-thickness:2px;}
 #spreadRaqeeb,#spreadWatheeq{scroll-margin-top:90px;}
 .about-wrap p{break-inside:avoid;}
+.about-wrap .ab-star{position:relative;display:inline-block;margin:0 7px 0 4px;}
+.about-wrap .ab-star::before,.about-wrap .ab-star::after{content:"\2726";position:absolute;font-style:normal;line-height:1;color:#d9a441;pointer-events:none;}
+.about-wrap .ab-star::after{right:-12px;top:-9px;font-size:14px;}
+.about-wrap .ab-star::before{left:-7px;bottom:-5px;font-size:9px;}
 </style>
 </head>
 <body>
@@ -717,7 +721,7 @@ html[dir="rtl"] .about-wrap .ab-name,html[dir="rtl"] .about-wrap .ab-key{font-st
     <div class="about-wrap reveal">
       <p data-i="about.p1">I’m a Computer Science graduate from Imam Mohammad Ibn Saud Islamic University, with a strong interest in Artificial Intelligence, particularly <strong class="ab-key">Agentic AI</strong> and <strong class="ab-key">Generative AI</strong>.</p>
       <p data-i="about.p2">I have hands-on experience building different types of AI applications, including autonomous AI agents, <strong class="ab-key">voice agents</strong>, AI assistants, chatbots, and <strong class="ab-key">RAG-based systems</strong>.</p>
-      <p data-i="about.p3">I spent six months completing my co-op training at <strong class="ab-name ab-site">SITE</strong> <span class="ab-site">(Saudi Information Technology Company)</span>, working with the Site Reliability Engineering (SRE) team. During this time, I <strong class="ab-key">initiated</strong> and built <a class="ab-name ab-link" href="#spreadRaqeeb">Raqeeb</a>, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.</p>
+      <p data-i="about.p3">I spent six months completing my co-op training at <strong class="ab-name ab-site">SITE</strong> <span class="ab-site">(Saudi Information Technology Company)</span>, working with the Site Reliability Engineering (SRE) team. During this time, I <strong class="ab-key ab-star">initiated</strong> and built <a class="ab-name ab-link" href="#spreadRaqeeb">Raqeeb</a>, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.</p>
       <p data-i="about.p4">My graduation project, <a class="ab-name ab-link" href="#spreadWatheeq">Watheeq</a>, won first place among all Computer Science graduation projects at my university and was shortlisted for a graduation project support program by <strong class="ab-name">Monsha’at</strong>.</p>
     </div>
   </div>
@@ -1109,7 +1113,7 @@ function applyLang(lang){
   lead.innerHTML = lead.innerHTML.replace(/Agentic AI|Generative AI/g, '<strong class="ab-key">$&</strong>');
   const coop = document.querySelector('.about-wrap p[data-i="about.p3"]');
   coop.innerHTML = coop.innerHTML.replace("(Saudi Information Technology Company)", '<span class="ab-site">$&</span>');
-  coop.innerHTML = coop.innerHTML.replace(/\binitiated\b|بادرت/, '<strong class="ab-key">$&</strong>');
+  coop.innerHTML = coop.innerHTML.replace(/\binitiated\b|بادرت/, '<strong class="ab-key ab-star">$&</strong>');
   const built = document.querySelector('.about-wrap p[data-i="about.p2"]');
   built.innerHTML = built.innerHTML.replace(/voice agents|RAG-based systems|الوكلاء الصوتيين|أنظمة RAG/g, '<strong class="ab-key">$&</strong>');
   const tagline = document.querySelector('[data-i-html="hero.tagline"]');
