@@ -632,13 +632,13 @@ html[data-theme="dark"] .rq-site{filter:brightness(0) invert(1);opacity:.9;}
 html[data-theme="dark"] .tw-logo{filter:brightness(0) invert(1);opacity:.9;}
 html:not([dir="rtl"]) .hero h1{font-size:min(12vw,72px);}
 @media(min-width:861px){html:not([dir="rtl"]) .hero h1{font-size:clamp(58px,7vw,92px);}}
-.about-wrap .ab-name{font-weight:700;color:var(--accent1);}
+.about-wrap .ab-name,.about-wrap .ab-key{font-family:var(--serif);font-style:italic;font-weight:600;font-size:1.18em;line-height:1;color:var(--accent1);}
+html[dir="rtl"] .about-wrap .ab-name,html[dir="rtl"] .about-wrap .ab-key{font-style:normal;}
 .about-wrap .ab-site{color:var(--accent3);}
-.about-wrap .ab-link{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;cursor:pointer;}
-.about-wrap .ab-link:hover{text-decoration-thickness:3px;}
+.about-wrap .ab-link{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;cursor:pointer;}
+.about-wrap .ab-link:hover{text-decoration-thickness:2px;}
 #spreadRaqeeb,#spreadWatheeq{scroll-margin-top:90px;}
 .about-wrap p{break-inside:avoid;}
-.about-wrap .ab-key{font-weight:700;color:var(--accent1);}
 </style>
 </head>
 <body>
@@ -717,7 +717,7 @@ html:not([dir="rtl"]) .hero h1{font-size:min(12vw,72px);}
     <div class="about-wrap reveal">
       <p data-i="about.p1">I’m a Computer Science graduate from Imam Mohammad Ibn Saud Islamic University, with a strong interest in Artificial Intelligence, particularly <strong class="ab-key">Agentic AI</strong> and <strong class="ab-key">Generative AI</strong>.</p>
       <p data-i="about.p2">I have hands-on experience building different types of AI applications, including autonomous AI agents, <strong class="ab-key">voice agents</strong>, AI assistants, chatbots, and <strong class="ab-key">RAG-based systems</strong>.</p>
-      <p data-i="about.p3">I spent six months completing my co-op training at <strong class="ab-name ab-site">SITE</strong> <span class="ab-site">(Saudi Information Technology Company)</span>, working with the Site Reliability Engineering (SRE) team. During this time, I initiated and built <a class="ab-name ab-link" href="#spreadRaqeeb">Raqeeb</a>, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.</p>
+      <p data-i="about.p3">I spent six months completing my co-op training at <strong class="ab-name ab-site">SITE</strong> <span class="ab-site">(Saudi Information Technology Company)</span>, working with the Site Reliability Engineering (SRE) team. During this time, I <strong class="ab-key">initiated</strong> and built <a class="ab-name ab-link" href="#spreadRaqeeb">Raqeeb</a>, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.</p>
       <p data-i="about.p4">My graduation project, <a class="ab-name ab-link" href="#spreadWatheeq">Watheeq</a>, won first place among all Computer Science graduation projects at my university and was shortlisted for a graduation project support program by <strong class="ab-name">Monsha’at</strong>.</p>
     </div>
   </div>
@@ -1109,6 +1109,7 @@ function applyLang(lang){
   lead.innerHTML = lead.innerHTML.replace(/Agentic AI|Generative AI/g, '<strong class="ab-key">$&</strong>');
   const coop = document.querySelector('.about-wrap p[data-i="about.p3"]');
   coop.innerHTML = coop.innerHTML.replace("(Saudi Information Technology Company)", '<span class="ab-site">$&</span>');
+  coop.innerHTML = coop.innerHTML.replace(/\binitiated\b|بادرت/, '<strong class="ab-key">$&</strong>');
   const built = document.querySelector('.about-wrap p[data-i="about.p2"]');
   built.innerHTML = built.innerHTML.replace(/voice agents|RAG-based systems|الوكلاء الصوتيين|أنظمة RAG/g, '<strong class="ab-key">$&</strong>');
   const tagline = document.querySelector('[data-i-html="hero.tagline"]');
