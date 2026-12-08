@@ -716,7 +716,7 @@ html[dir="rtl"] .about-wrap .ab-key{font-style:normal;}
     <div class="about-wrap reveal">
       <p data-i="about.p1">I’m a Computer Science graduate from Imam Mohammad Ibn Saud Islamic University, with a strong interest in <strong class="ab-key">Artificial Intelligence</strong>, particularly <strong class="ab-key">Agentic AI</strong> and <strong class="ab-key">Generative AI</strong>.</p>
       <p data-i="about.p2">I have hands-on experience building different types of AI applications, including autonomous AI agents, voice agents, AI assistants, chatbots, and RAG-based systems.</p>
-      <p data-i="about.p3">I spent six months completing my co-op training at <strong class="ab-name ab-site">SITE</strong> (Saudi Information Technology Company), working with the Site Reliability Engineering (SRE) team. During this time, I initiated and built <strong class="ab-name">Raqeeb</strong>, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.</p>
+      <p data-i="about.p3">I spent six months completing my co-op training at <strong class="ab-name ab-site">SITE</strong> <span class="ab-site">(Saudi Information Technology Company)</span>, working with the Site Reliability Engineering (SRE) team. During this time, I initiated and built <strong class="ab-name">Raqeeb</strong>, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.</p>
       <p data-i="about.p4">My graduation project, <strong class="ab-name">Watheeq</strong>, won first place among all Computer Science graduation projects at my university and was shortlisted for a graduation project support program by <strong class="ab-name">Monsha’at</strong>.</p>
     </div>
   </div>
@@ -1106,6 +1106,8 @@ function applyLang(lang){
   document.querySelectorAll(".about-wrap p").forEach(p => p.innerHTML = p.textContent.replace(/(Raqeeb|Watheeq|SITE|Monsha’at|رقيب|وثيق|سايت|منشآت)/g, m => '<strong class="ab-name' + (m === "SITE" || m === "سايت" ? " ab-site" : "") + '">' + m + '</strong>'));
   const lead = document.querySelector('.about-wrap p[data-i="about.p1"]');
   lead.innerHTML = lead.innerHTML.replace(/Artificial Intelligence|Agentic AI|Generative AI|الذكاء الاصطناعي/g, '<strong class="ab-key">$&</strong>');
+  const coop = document.querySelector('.about-wrap p[data-i="about.p3"]');
+  coop.innerHTML = coop.innerHTML.replace("(Saudi Information Technology Company)", '<span class="ab-site">$&</span>');
   const tagline = document.querySelector('[data-i-html="hero.tagline"]');
   tagline.innerHTML = lang === "ar"
     ? 'أبني <span class="grad-text">وكلاء ذكاء اصطناعي</span> وحلولًا ذكية تعالج مشكلات من الواقع.'
