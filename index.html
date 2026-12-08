@@ -633,6 +633,8 @@ html[data-theme="dark"] .rq-site{filter:brightness(0) invert(1);opacity:.9;}
 html[data-theme="dark"] .tw-logo{filter:brightness(0) invert(1);opacity:.9;}
 html:not([dir="rtl"]) .hero h1{font-size:min(12vw,72px);}
 @media(min-width:861px){html:not([dir="rtl"]) .hero h1{font-size:clamp(58px,7vw,92px);}}
+.about-wrap .ab-name{font-weight:700;color:var(--accent1);}
+.about-wrap p{break-inside:avoid;}
 </style>
 </head>
 <body>
@@ -709,9 +711,10 @@ html:not([dir="rtl"]) .hero h1{font-size:min(12vw,72px);}
   <div class="wrap">
     <div class="sec-head reveal"><span class="sec-num">01</span><h2 data-i="about.heading">About</h2></div>
     <div class="about-wrap reveal">
-      <p data-i="about.p1">I'm a Computer Science graduate from Imam Mohammad Ibn Saud Islamic University, with a strong interest in AI — especially Agentic and Generative AI.</p>
-      <p data-i="about.p2">I spent six months as a co-op intern at SITE (Saudi Information Technology Company) on the Site Reliability Engineering team, where I built Raqeeb (SRE Agent) for investigating operational incidents. Alhamdulillah, it moved from development into a production environment.</p>
-      <p data-i="about.p3">My graduation project, Watheeq, took first place among all CS graduation projects at my university, and was shortlisted for a graduation project support program with Monsha'at.</p>
+      <p data-i="about.p1">I’m a Computer Science graduate from Imam Mohammad Ibn Saud Islamic University, with a strong interest in Artificial Intelligence, particularly Agentic AI and Generative AI.</p>
+      <p data-i="about.p2">I have hands-on experience building different types of AI applications, including autonomous AI agents, voice agents, AI assistants, chatbots, and RAG-based systems.</p>
+      <p data-i="about.p3">I spent six months completing my co-op training at <strong class="ab-name">SITE</strong> (Saudi Information Technology Company), working with the Site Reliability Engineering (SRE) team. During this time, I initiated and built <strong class="ab-name">Raqeeb</strong>, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.</p>
+      <p data-i="about.p4">My graduation project, <strong class="ab-name">Watheeq</strong>, won first place among all Computer Science graduation projects at my university and was shortlisted for a graduation project support program by <strong class="ab-name">Monsha’at</strong>.</p>
     </div>
   </div>
 </section>
@@ -1005,9 +1008,10 @@ const i18n = {
     "qc1.sub":"Graduation Project",
     "qc2.sub":"Co-op Project at SITE",
     "about.tag":"ABOUT","about.heading":"About",
-    "about.p1":"I'm a Computer Science graduate from Imam Mohammad Ibn Saud Islamic University, with a strong interest in AI — especially Agentic and Generative AI.",
-    "about.p2":"I spent six months as a co-op intern at SITE (Saudi Information Technology Company) on the Site Reliability Engineering team, where I built Raqeeb (SRE Agent) for investigating operational incidents. Alhamdulillah, it moved from development into a production environment.",
-    "about.p3":"My graduation project, Watheeq, took first place among all CS graduation projects at my university, and was shortlisted for a graduation project support program with Monsha'at.",
+    "about.p1":"I’m a Computer Science graduate from Imam Mohammad Ibn Saud Islamic University, with a strong interest in Artificial Intelligence, particularly Agentic AI and Generative AI.",
+    "about.p2":"I have hands-on experience building different types of AI applications, including autonomous AI agents, voice agents, AI assistants, chatbots, and RAG-based systems.",
+    "about.p3":"I spent six months completing my co-op training at SITE (Saudi Information Technology Company), working with the Site Reliability Engineering (SRE) team. During this time, I initiated and built Raqeeb, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.",
+    "about.p4":"My graduation project, Watheeq, won first place among all Computer Science graduation projects at my university and was shortlisted for a graduation project support program by Monsha’at.",
     "exp.heading":"Experience","exp.present":"Present",
     "exp1.period":"JAN – JUL 2026","exp1.title":"AI Reliability Engineering Intern",
     "exp1.org":"Saudi Information Technology Company (SITE) | Platform Operations, SRE Team",
@@ -1035,9 +1039,10 @@ const i18n = {
     "qc1.sub":"مشروع التخرج",
     "qc2.sub":"مشروع التدريب في سايت",
     "about.tag":"نبذة","about.heading":"نبذة",
-    "about.p1":"أنا خريجة علوم حاسب من جامعة الإمام محمد بن سعود الإسلامية، ومهتمة بشكل كبير بمجال الذكاء الاصطناعي، وتحديدًا الـ Agentic والـ Generative AI.",
-    "about.p2":"خلال فترة التدريب التعاوني الممتدة لستة أشهر في شركة سايت للمعلومات (SITE)، اشتغلت مع فريق هندسة الموثوقية (SRE)، وبنيت رقيب (SRE Agent) للتحقيق في الحوادث التشغيلية. ولله الحمد انتقل من مرحلة التطوير إلى بيئة البرودكشن.",
-    "about.p3":"حصل مشروع تخرجي «وثيق» على المركز الأول من بين جميع مشاريع تخرج قسم علوم الحاسب، كما تم ترشيحه لبرنامج دعم مشاريع التخرج مع منشآت.",
+    "about.p1":"أنا خريجة علوم حاسب من جامعة الإمام محمد بن سعود الإسلامية، ومهتمة بشكل كبير بمجال الذكاء الاصطناعي، وتحديدًا الـ Agentic AI والـ Generative AI.",
+    "about.p2":"عندي خبرة عملية في بناء أنواع مختلفة من تطبيقات الذكاء الاصطناعي، منها الوكلاء المستقلين، والوكلاء الصوتيين، والمساعدات الذكية، وروبوتات المحادثة، وأنظمة RAG.",
+    "about.p3":"قضيت ستة أشهر في التدريب التعاوني في شركة سايت للمعلومات (SITE) مع فريق هندسة موثوقية الأنظمة (SRE)، وخلالها بادرت وبنيت رقيب (AI SRE Agent). ولله الحمد انتقلت المبادرة بنجاح من مرحلة التطوير إلى بيئة البرودكشن.",
+    "about.p4":"حصل مشروع تخرجي «وثيق» على المركز الأول من بين جميع مشاريع تخرج علوم الحاسب في جامعتي، وتم ترشيحه لبرنامج دعم مشاريع التخرج من منشآت.",
     "exp.heading":"الخبرات","exp.present":"حاليًا",
     "exp1.period":"يناير – يوليو ٢٠٢٦","exp1.title":"متدربة هندسة موثوقية الذكاء الاصطناعي",
     "exp1.org":"شركة سايت للمعلومات (SITE) | عمليات المنصات، فريق SRE",
@@ -1095,6 +1100,7 @@ function applyLang(lang){
   html.setAttribute("data-lang", lang); html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr"); html.setAttribute("lang", lang);
   document.getElementById("langToggle").textContent = lang === "en" ? "AR" : "EN";
   document.querySelectorAll("[data-i]").forEach(el => { const key = el.getAttribute("data-i"); if(i18n[lang][key]) el.textContent = i18n[lang][key]; });
+  document.querySelectorAll(".about-wrap p").forEach(p => p.innerHTML = p.textContent.replace(/(Raqeeb|Watheeq|SITE|Monsha’at|رقيب|وثيق|سايت|منشآت)/g, '<strong class="ab-name">$1</strong>'));
   const tagline = document.querySelector('[data-i-html="hero.tagline"]');
   tagline.innerHTML = lang === "ar"
     ? 'أبني <span class="grad-text">وكلاء ذكاء اصطناعي</span> وحلولًا ذكية تعالج مشكلات من الواقع.'
