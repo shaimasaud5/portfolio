@@ -634,6 +634,8 @@ html[data-theme="dark"] .tw-logo{filter:brightness(0) invert(1);opacity:.9;}
 html:not([dir="rtl"]) .hero h1{font-size:min(12vw,72px);}
 @media(min-width:861px){html:not([dir="rtl"]) .hero h1{font-size:clamp(58px,7vw,92px);}}
 .about-wrap .ab-name{font-weight:700;color:var(--accent1);}
+.about-wrap .ab-site{color:#1f8a55;}
+[data-theme="dark"] .about-wrap .ab-site{color:#4fc98a;}
 .about-wrap p{break-inside:avoid;}
 </style>
 </head>
@@ -713,7 +715,7 @@ html:not([dir="rtl"]) .hero h1{font-size:min(12vw,72px);}
     <div class="about-wrap reveal">
       <p data-i="about.p1">I’m a Computer Science graduate from Imam Mohammad Ibn Saud Islamic University, with a strong interest in Artificial Intelligence, particularly Agentic AI and Generative AI.</p>
       <p data-i="about.p2">I have hands-on experience building different types of AI applications, including autonomous AI agents, voice agents, AI assistants, chatbots, and RAG-based systems.</p>
-      <p data-i="about.p3">I spent six months completing my co-op training at <strong class="ab-name">SITE</strong> (Saudi Information Technology Company), working with the Site Reliability Engineering (SRE) team. During this time, I initiated and built <strong class="ab-name">Raqeeb</strong>, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.</p>
+      <p data-i="about.p3">I spent six months completing my co-op training at <strong class="ab-name ab-site">SITE</strong> (Saudi Information Technology Company), working with the Site Reliability Engineering (SRE) team. During this time, I initiated and built <strong class="ab-name">Raqeeb</strong>, an AI SRE Agent. Alhamdulillah, the initiative successfully moved from development into a production environment.</p>
       <p data-i="about.p4">My graduation project, <strong class="ab-name">Watheeq</strong>, won first place among all Computer Science graduation projects at my university and was shortlisted for a graduation project support program by <strong class="ab-name">Monsha’at</strong>.</p>
     </div>
   </div>
@@ -1100,7 +1102,7 @@ function applyLang(lang){
   html.setAttribute("data-lang", lang); html.setAttribute("dir", lang === "ar" ? "rtl" : "ltr"); html.setAttribute("lang", lang);
   document.getElementById("langToggle").textContent = lang === "en" ? "AR" : "EN";
   document.querySelectorAll("[data-i]").forEach(el => { const key = el.getAttribute("data-i"); if(i18n[lang][key]) el.textContent = i18n[lang][key]; });
-  document.querySelectorAll(".about-wrap p").forEach(p => p.innerHTML = p.textContent.replace(/(Raqeeb|Watheeq|SITE|Monsha’at|رقيب|وثيق|سايت|منشآت)/g, '<strong class="ab-name">$1</strong>'));
+  document.querySelectorAll(".about-wrap p").forEach(p => p.innerHTML = p.textContent.replace(/(Raqeeb|Watheeq|SITE|Monsha’at|رقيب|وثيق|سايت|منشآت)/g, m => '<strong class="ab-name' + (m === "SITE" || m === "سايت" ? " ab-site" : "") + '">' + m + '</strong>'));
   const tagline = document.querySelector('[data-i-html="hero.tagline"]');
   tagline.innerHTML = lang === "ar"
     ? 'أبني <span class="grad-text">وكلاء ذكاء اصطناعي</span> وحلولًا ذكية تعالج مشكلات من الواقع.'
