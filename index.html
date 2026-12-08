@@ -561,6 +561,7 @@ html[data-lang="ar"] .hero .kicker{font-size:clamp(24px,7vw,48px);line-height:1.
 @media(min-width:901px){html[data-lang="ar"] .hero .kicker{font-size:clamp(30px,3.5vw,48px);}}
 .typing::after{content:"";display:inline-block;width:3px;height:.8em;margin-inline-start:5px;vertical-align:baseline;background:var(--accent1);animation:caret 1s steps(1) infinite;}
 @keyframes caret{50%{opacity:0;}}
+.tagline.typing::after,.tagline .typing::after{display:none;}
 .robot{overflow:visible;}
 .agent-arc{position:absolute;left:-10%;top:-10%;width:120%;height:120%;overflow:visible;z-index:2;}
 .agent-arc text{font-family:var(--serif);font-weight:700;font-size:19px;letter-spacing:3px;text-transform:uppercase;fill:var(--text);}
@@ -1078,7 +1079,7 @@ function typeHero(){
   let n = 0, i = 0, caret;
   (function step(){
     const q = queue[n];
-    if(!q){ return; }
+    if(!q){ if(caret) caret.classList.remove("typing"); return; }
     if(caret !== q.node.parentElement){
       if(caret) caret.classList.remove("typing");
       caret = q.node.parentElement; caret.classList.add("typing");
